@@ -1,0 +1,237 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, href, type Lang } from '../i18n/ui';
+import { areas, servicesInArea } from '../data/services';
+import { cases } from '../data/cases';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const copy = {
+  en: {
+    eyebrow: 'A guide for patients and physicians',
+    title: 'Genetic Testing in Clinical Practice',
+    lead: 'Whole genome sequencing for prevention, diagnosis, family planning and precision oncology.',
+    motto: 'Precision medicine begins with understanding our genes.',
+    heroQuote: 'A single letter in our genome can change a life.',
+    heroText: 'Whole genome sequencing reads more than 3.2 billion base pairs (“letters”), and bioinformatic analysis and interpretation reveal the variants that are clinically significant for our health.',
+    path: ['Proactive health care', 'Preventive measures', 'Timely diagnosis', 'Personalized treatment', 'Monitoring'],
+    areasKicker: 'What we test',
+    areasTitle: 'Four areas, one genome',
+    methodKicker: 'The method · Whole genome sequencing (WGS)',
+    methodTitle: 'From genome to health',
+    methodLead: 'Most tests begin the same way: your entire genome is read once, in full, and then interpreted through the lens of one clinical question.',
+    steps: [
+      ['Sample', 'A routine peripheral venous blood sample. No fasting or special preparation is needed.'],
+      ['Sequencing', 'Next-generation sequencing (NGS) reads each part of the genome 20 to 30 times on average.'],
+      ['Bioinformatics', 'An AI-assisted platform aligns the reads to the human reference genome and identifies every variant.'],
+      ['Interpretation', 'Clinical geneticists classify each variant by international criteria and correlate it with your symptoms and family history.'],
+    ],
+    methodMore: 'Our approach',
+    stats: [
+      ['≈3.2 billion', 'base pairs of DNA read in every genome, coding and non-coding'],
+      ['1,211', 'unique genes in the Genome4All proactive package, from one blood sample'],
+      ['≈19,000', 'genes available for diagnostic analysis, plus the non-coding genome'],
+    ],
+    firstKicker: 'A world first',
+    first: 'St. Catherine Specialty Hospital, in partnership with the International Center for Applied Biological Research and Dartmouth Health, was the first in the world to introduce clinically interpreted human genome sequencing.',
+    casesKicker: 'Case stories',
+    casesTitle: 'What a genetic answer can change',
+    ctaTitle: 'Your path through genetic testing',
+    ctaText: 'Genetic counseling, one sample, sequencing and analysis, results explained, and your family. See how it works, step by step.',
+    ctaBtn: 'How to get tested',
+    oneSample: 'One sample, sequenced once, can keep answering new questions for years.',
+  },
+  hr: {
+    eyebrow: 'Vodič za pacijente i liječnike',
+    title: 'Genetičko testiranje u kliničkoj praksi',
+    lead: 'Sekvenciranje cijelog genoma za prevenciju, dijagnostiku, planiranje obitelji i preciznu onkologiju.',
+    motto: 'Precizna medicina počinje razumijevanjem naših gena.',
+    heroQuote: 'Samo jedno slovo unutar našeg genoma može promijeniti život.',
+    heroText: 'Sekvenciranje cijelog genoma očitava preko 3,2 milijarde parova baza („slova“), a bioinformatička analiza i interpretacija otkrivaju varijante od kliničkog značaja za naše zdravlje.',
+    path: ['Proaktivna briga o zdravlju', 'Preventivne mjere', 'Pravovremena dijagnostika', 'Personalizirano liječenje', 'Praćenje'],
+    areasKicker: 'Što testiramo',
+    areasTitle: 'Četiri područja, jedan genom',
+    methodKicker: 'Metoda · Sekvenciranje cijelog genoma (WGS)',
+    methodTitle: 'Od genoma do zdravlja',
+    methodLead: 'Većina testova počinje na isti način: cijeli vaš genom pročita se jednom, u potpunosti, a zatim se tumači u svjetlu jednog kliničkog pitanja.',
+    steps: [
+      ['Uzorak', 'Uobičajeni uzorak periferne venske krvi. Ne treba biti natašte niti se posebno pripremati.'],
+      ['Sekvenciranje', 'Sekvenciranje sljedeće generacije (NGS) svaki dio genoma u prosjeku pročita 20 do 30 puta.'],
+      ['Bioinformatika', 'Platforma potpomognuta umjetnom inteligencijom poravnava očitanja s referentnim ljudskim genomom i identificira svaku varijantu.'],
+      ['Interpretacija', 'Klinički genetičari razvrstavaju svaku varijantu prema međunarodnim kriterijima i povezuju je s vašim simptomima i obiteljskom anamnezom.'],
+    ],
+    methodMore: 'Naš pristup',
+    stats: [
+      ['≈3,2 milijarde', 'parova baza DNA pročitanih u svakom genomu, kodirajućih i nekodirajućih'],
+      ['1.211', 'jedinstvenih gena u proaktivnom paketu Genome4All, iz jednog uzorka krvi'],
+      ['≈19.000', 'gena dostupnih za dijagnostičku analizu, uz nekodirajući dio genoma'],
+    ],
+    firstKicker: 'Prvi u svijetu',
+    first: 'Specijalna bolnica Sv. Katarina, u partnerstvu s Međunarodnim centrom primijenjenih bioloških istraživanja i Dartmouth Health, prva je u svijetu uvela klinički interpretirano sekvenciranje ljudskog genoma.',
+    casesKicker: 'Prikazi slučajeva',
+    casesTitle: 'Što genetički odgovor može promijeniti',
+    ctaTitle: 'Vaš put kroz genetičko testiranje',
+    ctaText: 'Genetičko savjetovanje, jedan uzorak, sekvenciranje i analiza, objašnjeni rezultati i vaša obitelj. Pogledajte kako to izgleda, korak po korak.',
+    ctaBtn: 'Kako se testirati',
+    oneSample: 'Jedan uzorak, sekvenciran jednom, može godinama odgovarati na nova pitanja.',
+  },
+}[lang];
+
+const dna = [
+  'ATGGCCTCAGGTACCGTTAGCAAGCTGGATCC',
+  'CTTGACCGGTAAGTCCATGGCTTAACGGATCG',
+  'GGATCCAAGTTCGACTGCATGCTTAGGCAACG',
+  'TACGGCTAGCATGACCTTGGAAGTCCGATTCA',
+  'AGCTTGGCAACTGATCCGTAGCTTAACGGTCA',
+  'CCGATAGGTTCAAGCTGGTACCATGGACTTCG',
+  'TTGACCATGCGGATCCAAGCTAGTTCGGACTT',
+];
+---
+<Base lang={lang} description={copy.lead}>
+  <section class="intro">
+    <div class="wrap">
+      <hr class="goldbar" />
+      <p class="kicker">{copy.eyebrow}</p>
+      <h1>{copy.title}</h1>
+      <p class="lead">{copy.lead}</p>
+      <p class="motto">{copy.motto}</p>
+    </div>
+  </section>
+
+  <section class="hero navy on-navy">
+    <div class="wrap hero-grid">
+      <div class="dna" aria-hidden="true">
+        {dna.map((row, r) => (
+          <div class="dna-row">
+            {r === 4
+              ? <>{row.slice(0, 20)}<span class="hit">G</span>{row.slice(21)}</>
+              : row}
+          </div>
+        ))}
+      </div>
+      <div class="hero-text">
+        <hr class="goldline" />
+        <p class="hero-quote">{copy.heroQuote}</p>
+        <p class="hero-small">{copy.heroText}</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <ol class="pathway">
+        {copy.path.map((p) => <li>{p}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">{copy.areasKicker}</p>
+      <h2 class="mb-2">{copy.areasTitle}</h2>
+      <div class="cols-4 areas">
+        {areas.map((a) => (
+          <div class="area">
+            <h3><span class="num">{a.num}</span> {a[lang].short}</h3>
+            <p class="small">{a[lang].blurb}</p>
+            <ul>
+              {servicesInArea(a.id).map((s) => (
+                <li><a href={href(lang, `services/${s.slug}`)}>{s[lang].title}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section method">
+    <div class="wrap">
+      <p class="kicker">{copy.methodKicker}</p>
+      <h2>{copy.methodTitle}</h2>
+      <p class="lead mt-1 mb-2">{copy.methodLead}</p>
+      <div class="steps">
+        {copy.steps.map(([h, p], i) => (
+          <div class="step"><span class="n">{i + 1}</span><h3>{h}</h3><p>{p}</p></div>
+        ))}
+      </div>
+      <p class="mt-2"><a class="btn" href={href(lang, 'our-approach')}>{copy.methodMore} →</a></p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="stats">
+        {copy.stats.map(([v, p]) => (
+          <div class="stat"><span class="v">{v}</span><p>{p}</p></div>
+        ))}
+      </div>
+      <div class="sand quote mt-3">
+        <p class="kicker">{copy.firstKicker}</p>
+        <p class="quote-text">{copy.first}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">{copy.casesKicker}</p>
+      <h2 class="mb-2">{copy.casesTitle}</h2>
+      <div class="cols-3">
+        {cases.map((c) => (
+          <a class="card-link" href={href(lang, `case-stories/${c.slug}`)}>
+            <p class="kicker" style="margin-bottom:.5rem">{t.labels.caseStory} {c.num}</p>
+            <h3>{c[lang].title}</h3>
+            <p>{c[lang].short}</p>
+            <span class="more">{t.labels.readMore} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta navy on-navy">
+        <div>
+          <h2>{copy.ctaTitle}</h2>
+          <p class="mt-1">{copy.ctaText}</p>
+          <p class="mt-2"><a class="btn" href={href(lang, 'how-to-get-tested')}>{copy.ctaBtn} →</a></p>
+        </div>
+        <p class="cta-quote">{copy.oneSample}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding: clamp(48px, 8vw, 96px) 0 clamp(40px, 6vw, 72px); }
+  .intro h1 { max-width: 15ch; font-size: clamp(2.8rem, 6.5vw, 5rem); margin-bottom: 1.4rem; }
+  .motto { margin-top: 1.6rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+
+  .hero { padding: clamp(40px, 6vw, 72px) 0 32px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+  .dna { font-family: var(--mono); color: #3e516b; font-size: clamp(0.72rem, 1.45vw, 1.02rem); letter-spacing: 0.42em; line-height: 2.4; white-space: nowrap; overflow: hidden; }
+  .hit { background: var(--gold-2); color: var(--navy); padding: 2px 3px; font-weight: 500; }
+  .goldline { border: 0; border-top: 1px solid var(--gold-2); margin: 0 0 1.4rem; }
+  .hero-quote { font-family: var(--serif); font-style: italic; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.25; color: #fff; margin-bottom: 1rem; }
+  .hero-small { font-size: 0.95rem; color: #c9d3e2; }
+  .pathway { list-style: none; padding: 26px 0 0; margin: 40px 0 0; border-top: 1px solid rgba(255,255,255,0.25); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .pathway li { font-family: var(--serif); font-size: 1.3rem; color: #fff; display: flex; align-items: center; gap: 12px; }
+  .pathway li + li::before { content: '→'; color: var(--gold-2); font-family: var(--sans); font-size: 1rem; }
+  @media (max-width: 760px) { .pathway { flex-direction: column; } .pathway li { font-size: 1.15rem; } }
+
+  .area { border-top: 1px solid var(--navy); padding-top: 14px; }
+  .area h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .area .num { color: var(--gold); }
+  .area ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; font-size: 0.92rem; }
+  .area a { text-decoration: none; }
+  .area a:hover { text-decoration: underline; }
+
+  .method { background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+
+  .cta { padding: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+  .cta h2 { color: #fff; }
+  .cta-quote { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--gold-2); border-top: 1px solid rgba(201,169,98,0.5); padding-top: 18px; }
+  @media (max-width: 760px) { .cta { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,270 @@
+---
+import type { Block } from '../data/types';
+import { href, type Lang } from '../i18n/ui';
+interface Props { blocks: Block[]; lang: Lang }
+const { blocks, lang } = Astro.props;
+const navy = '#0f2747', gold = '#c9a962', sand = '#f1ece1';
+// mtDNA donut: 13 / 22 / 2 of 37
+const C = 2 * Math.PI * 70;
+const seg = [13, 22, 2].map((n) => (n / 37) * C);
+---
+{blocks.map((b) => (
+  <div class="block">
+    {b.type === 'sand' && (
+      <div class="sand">
+        {b.label && <p class="label">{b.label}</p>}
+        {b.title && <h3 class="mb-1">{b.title}</h3>}
+        <div class="sand-body" set:html={b.html} />
+      </div>
+    )}
+
+    {b.type === 'quote' && (
+      <div class="sand quote quote-grid">
+        <div>
+          {b.label && <p class="kicker">{b.label}</p>}
+          {b.title && <h3>{b.title}</h3>}
+        </div>
+        <div set:html={b.html} />
+      </div>
+    )}
+
+    {b.type === 'concept' && (
+      <div class="concept on-navy">
+        <div>
+          <p class="kicker" style="color: var(--gold-2)">{b.label}</p>
+          <h3>{b.title}</h3>
+        </div>
+        <div set:html={b.html} />
+      </div>
+    )}
+
+    {b.type === 'table' && (
+      <div>
+        {b.label && <p class="kicker">{b.label}</p>}
+        {b.title && <h3 class="mb-1">{b.title}</h3>}
+        <div class="table-scroll">
+          <table class="table">
+            <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>
+              {b.rows.map((r) => (
+                <tr>{r.map((c, i) => (i === 0 && b.head[0] === '' ? <th scope="row" class="rowhead">{c}</th> : <td class={b.numCols?.includes(i) ? 'num' : ''}>{c}</td>))}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {b.note && <p class="small mt-1">{b.note}</p>}
+      </div>
+    )}
+
+    {b.type === 'figure' && (
+      <figure class={`figure ${b.dark ? 'dark' : ''}`}>
+        <img src={b.src} alt={b.alt} loading="lazy" />
+        {b.caption && <figcaption>{b.caption}</figcaption>}
+      </figure>
+    )}
+
+    {b.type === 'steps' && (
+      <div>
+        <p class="kicker">{b.label}</p>
+        <div class="steps">
+          {b.items.map((it, i) => (
+            <div class="step"><span class="n">{i + 1}</span><h3>{it.title}</h3><p>{it.text}</p></div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {b.type === 'panels3' && (
+      <div class="panels3 on-navy">
+        <div class="panels3-head">
+          <div>
+            <p class="kicker" style="color: var(--gold-2)">{b.label}</p>
+            <h3>{b.title}</h3>
+          </div>
+          <div class="panels3-total"><span class="big">{b.total}</span><span>{b.totalLabel}</span></div>
+        </div>
+        <div class="cols-3">
+          {b.items.map((it) => (
+            <a class="p3" href={href(lang, `services/${it.slug}`)}>
+              <span class="big">{it.count}</span><span class="unit">{it.unit}</span>
+              <h4>{it.name}</h4>
+              <p class="sub">{it.sub}</p>
+              <p>{it.desc}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {b.type === 'colon' && (
+      <figure class="colon">
+        <p class="kicker">{b.label}</p>
+        <div class="colon-arrow"><span>{b.arrow}</span></div>
+        <div class="colon-muts">
+          <span></span>{b.mutations.map((m) => <span class="mut">{m}</span>)}<span></span>
+        </div>
+        <div class="colon-row">
+          {b.stages.map((s, i) => (
+            <div class="colon-stage">
+              <img src={`/img/colon-${i + 1}.webp`} alt="" loading="lazy" width="300" height="262" />
+              <p>{s}</p>
+            </div>
+          ))}
+        </div>
+        <figcaption>{b.caption}</figcaption>
+      </figure>
+    )}
+
+    {b.type === 'inheritance' && (
+      <div class="cols-2 inheritance">
+        {[b.ar, b.xl].map((c, k) => (
+          <figure>
+            <p class="kicker">{c.label}</p>
+            <svg viewBox="0 0 400 230" role="img" aria-label={`${c.label}: ${c.children.map((x) => `25% ${x}`).join(', ')}`}>
+              <defs>
+                <clipPath id={`lh${k}a`}><rect x="0" y="0" width="200" height="230" /></clipPath>
+              </defs>
+              <line x1="135" y1="40" x2="265" y2="40" stroke={navy} stroke-width="1.5" />
+              <line x1="200" y1="40" x2="200" y2="95" stroke={navy} stroke-width="1.5" />
+              <line x1="50" y1="95" x2="350" y2="95" stroke={navy} stroke-width="1.5" />
+              {[50, 150, 250, 350].map((x) => <line x1={x} y1="95" x2={x} y2="118" stroke={navy} stroke-width="1.5" />)}
+              {/* father */}
+              {k === 0 ? (
+                <g>
+                  <rect x="95" y="20" width="40" height="40" fill="#fff" stroke={navy} stroke-width="2" />
+                  <rect x="95" y="20" width="20" height="40" fill={navy} />
+                </g>
+              ) : (
+                <rect x="95" y="20" width="40" height="40" fill="#fff" stroke={navy} stroke-width="2" />
+              )}
+              {/* mother */}
+              {k === 0 ? (
+                <g>
+                  <circle cx="285" cy="40" r="20" fill="#fff" stroke={navy} stroke-width="2" />
+                  <path d="M285 20 A20 20 0 0 0 285 60 Z" fill={navy} />
+                </g>
+              ) : (
+                <g>
+                  <circle cx="285" cy="40" r="20" fill="#fff" stroke={navy} stroke-width="2" />
+                  <circle cx="285" cy="40" r="5" fill={navy} />
+                </g>
+              )}
+              <text x="115" y="12" text-anchor="middle" class="svg-small">{c.father}</text>
+              <text x="285" y="12" text-anchor="middle" class="svg-small">{c.mother}</text>
+              {/* children */}
+              {k === 0
+                ? [0, 1, 2, 3].map((i) => {
+                    const x = 50 + i * 100, y = 140;
+                    const d = `M${x} ${y - 20} L${x + 20} ${y} L${x} ${y + 20} L${x - 20} ${y} Z`;
+                    return (
+                      <g>
+                        <path d={d} fill="#fff" stroke={navy} stroke-width="2" />
+                        {i === 0 && <path d={d} fill={navy} />}
+                        {(i === 1 || i === 2) && <path d={`M${x} ${y - 20} L${x} ${y + 20} L${x - 20} ${y} Z`} fill={navy} />}
+                      </g>
+                    );
+                  })
+                : [0, 1, 2, 3].map((i) => {
+                    const x = 50 + i * 100, y = 140;
+                    return i < 2 ? (
+                      <rect x={x - 20} y={y - 20} width="40" height="40" fill={i === 0 ? navy : '#fff'} stroke={navy} stroke-width="2" />
+                    ) : (
+                      <g>
+                        <circle cx={x} cy={y} r="20" fill="#fff" stroke={navy} stroke-width="2" />
+                        {i === 2 && <circle cx={x} cy={y} r="5" fill={navy} />}
+                      </g>
+                    );
+                  })}
+              {c.children.map((ch, i) => (
+                <g>
+                  <text x={50 + i * 100} y="185" text-anchor="middle" class="svg-pct">25%</text>
+                  <text x={50 + i * 100} y="205" text-anchor="middle" class="svg-small">{ch.split(', ')[0]}</text>
+                  {ch.includes(', ') && <text x={50 + i * 100} y="221" text-anchor="middle" class="svg-small">{ch.split(', ')[1]}</text>}
+                </g>
+              ))}
+            </svg>
+            <figcaption>{c.note}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+
+    {b.type === 'mtgenome' && (
+      <div class="mtg">
+        <p class="kicker">{b.label}</p>
+        <div class="mtg-inner">
+          <svg viewBox="0 0 180 180" role="img" aria-label={`16,569 ${b.center}`}>
+            <g transform="rotate(-90 90 90)" fill="none" stroke-width="22">
+              <circle cx="90" cy="90" r="70" stroke={navy} stroke-dasharray={`${seg[0] - 2} ${C}`} />
+              <circle cx="90" cy="90" r="70" stroke={gold} stroke-dasharray={`${seg[1] - 2} ${C}`} stroke-dashoffset={-seg[0]} />
+              <circle cx="90" cy="90" r="70" stroke="#8fa3bf" stroke-dasharray={`${seg[2] - 2} ${C}`} stroke-dashoffset={-(seg[0] + seg[1])} />
+            </g>
+            <text x="90" y="92" text-anchor="middle" class="svg-big">{lang === 'en' ? '16,569' : '16.569'}</text>
+            <text x="90" y="110" text-anchor="middle" class="svg-tiny">{b.center.toUpperCase()}</text>
+          </svg>
+          <ul class="legend">
+            <li><span style={`background:${navy}`}></span><strong>13</strong> {b.legend[0]}</li>
+            <li><span style={`background:${gold}`}></span><strong>22</strong> {b.legend[1]}</li>
+            <li><span style="background:#8fa3bf"></span><strong>2</strong> {b.legend[2]}</li>
+            <li class="small">{b.note}</li>
+          </ul>
+        </div>
+      </div>
+    )}
+  </div>
+))}
+
+<style>
+  .block + .block { margin-top: clamp(32px, 5vw, 56px); }
+  .quote-grid { display: grid; grid-template-columns: 280px 1fr; gap: 36px; }
+  .quote-grid h3 { font-style: italic; }
+  @media (max-width: 760px) { .quote-grid { grid-template-columns: 1fr; gap: 12px; } }
+  :global(.med-cols) { columns: 2; column-gap: 40px; font-size: 0.9rem; }
+  :global(.med-cols p) { break-inside: avoid; margin-bottom: 0.7em; }
+  @media (max-width: 760px) { :global(.med-cols) { columns: 1; } }
+  .figure.dark img { background: var(--navy); }
+  .rowhead { text-align: left; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--navy); font-weight: 700; }
+
+  .panels3 { background: var(--navy); color: #e8ecf3; padding: clamp(28px, 4vw, 48px); }
+  .panels3 h3 { color: #fff; font-size: 2rem; }
+  .panels3-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+  .panels3-total { text-align: right; max-width: 220px; }
+  .panels3-total .big, .p3 .big { font-family: var(--serif); color: var(--gold-2); font-size: 3.4rem; line-height: 0.9; display: block; }
+  .panels3-total span:last-child { font-size: 0.88rem; color: #c9d3e2; }
+  .p3 { display: block; text-decoration: none; color: #e8ecf3; border-top: 1px solid rgba(201,169,98,0.6); padding-top: 18px; }
+  .p3 .unit { font-size: 0.85rem; color: #c9d3e2; }
+  .p3 h4 { color: #fff; margin: 14px 0 2px; font-size: 1.45rem; }
+  .p3 .sub { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--gold-2); margin-bottom: 8px; }
+  .p3 p { font-size: 0.92rem; }
+  .p3:hover h4 { color: var(--gold-2); }
+
+  .colon { margin: 0; }
+  .colon-arrow { border-bottom: 2px solid var(--gold); position: relative; text-align: center; margin: 8px 0 14px; }
+  .colon-arrow::after { content: ''; position: absolute; right: -2px; bottom: -7px; border: 6px solid transparent; border-left: 10px solid var(--gold); }
+  .colon-arrow span { display: inline-block; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 700; padding-bottom: 6px; }
+  .colon-muts { display: grid; grid-template-columns: 0.5fr repeat(4, 1fr) 0.5fr; gap: 10px; margin-bottom: 10px; }
+  .colon-muts .mut { font-size: 0.78rem; text-align: center; color: var(--navy); font-weight: 600; }
+  .colon-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .colon-stage img { width: 100%; height: auto; }
+  .colon-stage p { font-size: 0.8rem; text-align: center; margin-top: 8px; color: var(--ink); }
+  .colon figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
+  @media (max-width: 760px) {
+    .colon-muts { display: none; }
+    .colon-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  .inheritance figure { margin: 0; }
+  .inheritance svg { width: 100%; max-width: 460px; height: auto; display: block; margin: 6px 0 10px; }
+  .inheritance figcaption { font-size: 0.88rem; color: var(--muted); }
+  :global(.svg-small) { font-family: var(--sans); font-size: 11px; fill: var(--ink); }
+  :global(.svg-pct) { font-family: var(--serif); font-size: 17px; fill: var(--gold); font-weight: 600; }
+  :global(.svg-big) { font-family: var(--serif); font-size: 26px; fill: var(--navy); font-weight: 600; }
+  :global(.svg-tiny) { font-family: var(--sans); font-size: 7.5px; letter-spacing: 1.5px; fill: var(--muted); }
+
+  .mtg-inner { display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
+  .mtg svg { width: 200px; height: 200px; }
+  .legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-width: 360px; }
+  .legend li { display: flex; gap: 10px; align-items: baseline; }
+  .legend li span { width: 14px; height: 14px; display: inline-block; flex-shrink: 0; transform: translateY(2px); }
+  .legend li.small { display: block; }
+</style>

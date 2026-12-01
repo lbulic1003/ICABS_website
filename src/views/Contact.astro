@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { ui, href, contact, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = {
+  en: {
+    kicker: 'Contact', title: 'Contact us', lead: 'Questions about genetic testing, samples or results? Call or write to us.',
+    visit: 'Visit', call: 'Call', write: 'Write', hours: 'Working hours', map: 'Open in Google Maps',
+    howTitle: 'Not sure which test you need?', howText: 'Genetic counseling is the first step: a consultation with a physician experienced in rare, hereditary and malignant diseases, to decide whether testing is useful and which test answers your question.', howBtn: 'How to get tested',
+    country: 'Croatia',
+  },
+  hr: {
+    kicker: 'Kontakt', title: 'Kontaktirajte nas', lead: 'Imate pitanja o genetičkom testiranju, uzorcima ili nalazima? Nazovite nas ili nam pišite.',
+    visit: 'Posjetite nas', call: 'Nazovite', write: 'Pišite', hours: 'Radno vrijeme', map: 'Otvori u Google kartama',
+    howTitle: 'Niste sigurni koji vam test treba?', howText: 'Genetičko savjetovanje prvi je korak: razgovor s liječnikom iskusnim za područje rijetkih, nasljednih i malignih bolesti, kako bi se odlučilo je li testiranje korisno i koji test odgovara na vaše pitanje.', howBtn: 'Kako se testirati',
+    country: 'Hrvatska',
+  },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.lead}>
+  <PageHead kicker={c.kicker} title={c.title} lead={c.lead} />
+  <section class="section">
+    <div class="wrap cols-3 contact-cols">
+      <div>
+        <p class="label">{c.visit}</p>
+        <p class="big-line">ICABS<br />{contact.address}<br />{contact.city}<br />{c.country}</p>
+        <p class="mt-1"><a href={contact.mapsUrl} target="_blank" rel="noopener">{c.map} ↗</a></p>
+      </div>
+      <div>
+        <p class="label">{c.call}</p>
+        <p class="big-line"><a href={contact.phoneHref}>{contact.phoneDisplay}</a></p>
+        <p class="label mt-2">{c.write}</p>
+        <p class="big-line"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+      </div>
+      <div>
+        <p class="label">{c.hours}</p>
+        <p class="big-line">{t.footer.hours}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap">
+      <div class="sand quote">
+        <h3 class="mb-1">{c.howTitle}</h3>
+        <p>{c.howText}</p>
+        <p class="mt-1"><a class="btn" href={href(lang, 'how-to-get-tested')}>{c.howBtn} →</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-cols > div { border-top: 2px solid var(--gold); padding-top: 18px; }
+  .big-line { font-family: var(--serif); font-size: 1.55rem; line-height: 1.35; color: var(--navy); }
+  .big-line a { text-decoration: none; }
+</style>

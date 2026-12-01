@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import Panel from './Panel.astro';
+import Blocks from './Blocks.astro';
+import { ui, href, type Lang } from '../i18n/ui';
+import { areas, getService } from '../data/services';
+import type { Service } from '../data/types';
+
+interface Props { service: Service; lang: Lang }
+const { service, lang } = Astro.props;
+const c = service[lang];
+const t = ui[lang].labels;
+const area = areas.find((a) => a.id === service.area)!;
+const kicker = `${area.num} ${c.kicker}`;
+const related = service.related.map((s) => getService(s));
+---
+<Base lang={lang} title={c.title} description={c.short}>
+  <PageHead kicker={kicker} tag={c.tag} title={c.title} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cols-2">
+        <div>
+          <p class="label">{c.introLabel}</p>
+          <div set:html={c.intro} />
+        </div>
+        <div>
+          <p class="label">{t.significance}</p>
+          <div set:html={c.significance} />
+        </div>
+      </div>
+
+      <div class={`when ${c.aside ? 'cols-2' : ''}`}>
+        <div>
+          <p class="label">{t.whenToTest}</p>
+          <ul class={`squares ${c.whenCols && !c.aside ? 'two' : ''}`}>
+            {c.when.map((w) => <li>{w}</li>)}
+          </ul>
+        </div>
+        {c.aside && (
+          <aside class="aside">
+            <p class="label">{c.aside.label}</p>
+            <div set:html={c.aside.html} />
+          </aside>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {c.heroImg && (
+    <div class="wrap"><img class="hero-img" src={c.heroImg.src} alt={c.heroImg.alt} loading="lazy" /></div>
+  )}
+
+  {c.blocks && (
+    <section class="section tight">
+      <div class="wrap"><Blocks blocks={c.blocks} lang={lang} /></div>
+    </section>
+  )}
+
+  {c.panel && (
+    <section class="section tight">
+      <div class="wrap"><Panel panel={c.panel} label={t.virtualPanel} heading={t.keyGenes} /></div>
+    </section>
+  )}
+
+  {c.afterPanel && (
+    <section class="section tight">
+      <div class="wrap"><Blocks blocks={c.afterPanel} lang={lang} /></div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">{t.related}</p>
+      <div class="cols-3">
+        {related.map((r) => (
+          <a class="card-link" href={href(lang, `services/${r.slug}`)}>
+            <h3>{r[lang].title}</h3>
+            <p>{r[lang].short}</p>
+            <span class="more">{t.readMore} →</span>
+          </a>
+        ))}
+      </div>
+      <p class="mt-3"><a class="btn" href={href(lang, 'services')}>← {t.backToServices}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .when { margin-top: clamp(32px, 5vw, 56px); padding-top: clamp(28px, 4vw, 40px); border-top: 1px solid var(--rule); }
+  .aside { border-left: 3px solid var(--gold); background: var(--sand); padding: 22px 26px; }
+  .aside :global(.numbered) { margin: 0; padding-left: 1.3rem; display: grid; gap: 8px; }
+  .aside :global(.numbered li::marker) { color: var(--gold); font-family: var(--serif); font-weight: 600; }
+  .hero-img { width: 100%; height: auto; margin-bottom: clamp(16px, 3vw, 32px); }
+</style>

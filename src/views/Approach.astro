@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { href, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const c = {
+  en: {
+    kicker: 'The method · Whole genome sequencing (WGS)',
+    title: 'From genome to health',
+    lead: 'Most tests begin the same way: your entire genome is read once, in full, and then interpreted through the lens of one clinical question.',
+    steps: [
+      ['Sample', 'A routine peripheral venous blood sample. Deoxyribonucleic acid (DNA) is extracted from white blood cells; no fasting or special preparation is needed.'],
+      ['Sequencing', 'Next-generation sequencing (NGS) reads the genome in short paired reads. Each part of the genome is read 20 to 30 times on average.'],
+      ['Bioinformatics', 'An AI-assisted platform aligns the reads to the human reference genome and identifies every variant, from single-nucleotide changes to deletions and duplications.'],
+      ['Interpretation', 'Clinical geneticists classify each variant by international criteria (see below) and correlate it with your symptoms and family history.'],
+    ],
+    funnelLabel: 'The filtering funnel',
+    funnel: [
+      ['≈3.2 billion', 'base pairs of DNA read, coding and non-coding'],
+      ['4 to 5 million', 'genomic variants where your DNA differs from the reference genome'],
+      ['Rare', 'variants kept after quality and population-frequency filters'],
+      ['Hundreds', 'within the virtual panel, mostly benign or of uncertain significance'],
+      ['0 to a few', 'pathogenic variants included in the clinical report'],
+    ],
+    whyLabel: 'Why the whole genome',
+    why: "<p>Whole exome sequencing (WES) reads only the protein-coding regions, less than 2% of our DNA. Whole genome sequencing (WGS) also reads the remaining 98% of the genome, the non-coding regions, which include regulatory regions that control gene activity.</p><p>In a single test, it detects single-nucleotide changes, small insertions and deletions, and copy number changes. Because it is so comprehensive, WGS gives the most complete picture of a person's genetic profile and can find an answer where targeted methods do not.</p>",
+    first: 'St. Catherine Specialty Hospital, in partnership with the International Center for Applied Biological Research and Dartmouth Health, was the first in the world to introduce clinically interpreted human genome sequencing.',
+    conceptLabel: 'Key concept',
+    conceptTitle: 'What is a virtual panel?',
+    concept: 'The genome is sequenced once, in full. A virtual panel is a software filter that limits interpretation to the genes linked to your clinical question (for example, 524 tumor suppressor genes and oncogenes associated with a hereditary predisposition to cancer). The data are stored, so the analysis can later be expanded or reinterpreted without a new blood sample.',
+    tierLabel: 'Five-tier variant classification',
+    tiers: ['Pathogenic', 'Likely pathogenic', 'Uncertain significance', 'Likely benign', 'Benign'],
+    tierSub: '(variant of uncertain significance, VUS)',
+    tierNote: 'Classification follows the guidelines of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology (ACMG/AMP) and databases such as ClinVar, Online Mendelian Inheritance in Man (OMIM) and the Genome Aggregation Database (gnomAD). A variant of uncertain significance (VUS) is not used for clinical decisions.',
+    ctaTitle: 'Explore the tests',
+    ctaBtn: 'All services',
+  },
+  hr: {
+    kicker: 'Metoda · Sekvenciranje cijelog genoma (WGS)',
+    title: 'Od genoma do zdravlja',
+    lead: 'Većina testova počinje na isti način: cijeli vaš genom pročita se jednom, u potpunosti, a zatim se tumači u svjetlu jednog kliničkog pitanja.',
+    steps: [
+      ['Uzorak', 'Uobičajeni uzorak je periferna venska krv. DNA (deoksiribonukleinska kiselina, engl. deoxyribonucleic acid) izdvaja se iz bijelih krvnih stanica; ne treba biti natašte niti se posebno pripremati.'],
+      ['Sekvenciranje', 'Sekvenciranje sljedeće generacije (engl. next-generation sequencing, NGS) čita genom u kratkim uparenim očitanjima. Svaki se dio genoma u prosjeku pročita 20 do 30 puta.'],
+      ['Bioinformatika', 'Platforma potpomognuta umjetnom inteligencijom poravnava očitanja s referentnim ljudskim genomom i identificira svaku varijantu, od promjene jednog nukleotida do delecija i duplikacija.'],
+      ['Interpretacija', 'Klinički genetičari razvrstavaju svaku varijantu prema međunarodnim kriterijima (vidi niže) i povezuju je s vašim simptomima i obiteljskom anamnezom.'],
+    ],
+    funnelLabel: 'Lijevak filtriranja',
+    funnel: [
+      ['≈3,2 milijarde', 'parova baza DNA, kodirajućih i nekodirajućih'],
+      ['4 do 5 milijuna', 'varijanti genoma u kojima se vaša DNA razlikuje od referentnog genoma'],
+      ['Rijetke', 'varijante zadržane nakon filtara kvalitete i populacijske učestalosti'],
+      ['Stotine', 'unutar virtualnog panela, većinom benigne ili nejasnog značenja'],
+      ['0 do nekoliko', 'patogenih varijanti koje se izvještavaju u kliničkom nalazu'],
+    ],
+    whyLabel: 'Zašto cijeli genom',
+    why: '<p>Sekvenciranje eksoma (engl. whole exome sequencing, WES) čita samo regije koje kodiraju proteine, manje od 2 % naše DNA. Sekvenciranje cijelog genoma (engl. whole genome sequencing, WGS) čita i preostalih 98 % genoma, nekodirajuće regije među kojima su i regulatorne regije koje upravljaju aktivnošću gena.</p><p>U jednom testu otkriva promjene jednog nukleotida, male insercije i delecije te promjene broja kopija. Zbog te sveobuhvatnosti WGS daje najpotpuniju sliku genetičkog profila i može pronaći odgovor ondje gdje ciljane metode ne daju rezultat.</p>',
+    first: 'Specijalna bolnica Sv. Katarina, u partnerstvu s Međunarodnim centrom primijenjenih bioloških istraživanja i Dartmouth Health, prva je u svijetu uvela klinički interpretirano sekvenciranje ljudskog genoma.',
+    conceptLabel: 'Ključni pojam',
+    conceptTitle: 'Što je virtualni panel?',
+    concept: 'Genom se sekvencira jednom, u cijelosti. Virtualni panel računalni je filtar koji interpretaciju ograničava na gene povezane s vašim kliničkim pitanjem (primjerice 524 tumor-supresorskih gena i onkogena povezanih s nasljednom predispozicijom za nastanak malignih bolesti). Podaci se čuvaju, pa se analiza poslije može proširiti ili ponovno interpretirati bez novog uzorka krvi.',
+    tierLabel: 'Klasifikacija varijanti u pet kategorija',
+    tiers: ['Patogena', 'Vjerojatno patogena', 'Nejasnog značenja', 'Vjerojatno benigna', 'Benigna'],
+    tierSub: '(engl. variant of uncertain significance, VUS)',
+    tierNote: 'Klasifikacija slijedi smjernice ACMG/AMP (engl. American College of Medical Genetics and Genomics, Association for Molecular Pathology) i baze podataka ClinVar, OMIM (engl. Online Mendelian Inheritance in Man) i gnomAD (engl. Genome Aggregation Database). Varijanta nejasnog značenja (VUS) ne upotrebljava se za kliničke odluke.',
+    ctaTitle: 'Istražite testove',
+    ctaBtn: 'Sve usluge',
+  },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.lead}>
+  <PageHead kicker={c.kicker} title={c.title} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="steps">
+        {c.steps.map(([h, p], i) => (
+          <div class="step"><span class="n">{i + 1}</span><h3>{h}</h3><p>{p}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap funnel-grid">
+      <div>
+        <p class="kicker">{c.funnelLabel}</p>
+        <ol class="funnel">
+          {c.funnel.map(([v, d], i) => (
+            <li class={`f${i}`} style={`margin-left:${i * 4}%; margin-right:${i * 4}%`}>
+              <span class="fv">{v}</span><span class="fd">{d}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <p class="kicker">{c.whyLabel}</p>
+        <div set:html={c.why} />
+        <div class="sand quote mt-2"><p class="quote-text" style="font-size:1.15rem">{c.first}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="concept-box on-navy">
+        <div class="concept-top">
+          <div>
+            <p class="kicker" style="color:var(--gold-2)">{c.conceptLabel}</p>
+            <h2>{c.conceptTitle}</h2>
+          </div>
+          <p>{c.concept}</p>
+        </div>
+        <p class="label mt-2">{c.tierLabel}</p>
+        <ol class="tiers">
+          {c.tiers.map((tier, i) => (
+            <li class={`t${i}`}>{tier}{i === 2 && <span>{c.tierSub}</span>}</li>
+          ))}
+        </ol>
+        <p class="small tier-note">{c.tierNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <a class="btn solid" href={href(lang, 'services')}>{c.ctaBtn} →</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .funnel-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; }
+  @media (max-width: 900px) { .funnel-grid { grid-template-columns: 1fr; } }
+  .funnel { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .funnel li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; align-items: center; padding: 14px 18px; }
+  .fv { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.1; }
+  .fd { font-size: 0.88rem; }
+  .f0 { background: var(--sand-2); color: var(--navy); }
+  .f1 { background: var(--blue-3); color: var(--navy); }
+  .f2 { background: var(--blue-2); color: var(--navy); }
+  .f3 { background: var(--blue); color: #fff; }
+  .f4 { background: var(--navy); color: #fff; }
+  .f4 .fv { color: var(--gold-2); }
+  @media (max-width: 560px) { .funnel li { grid-template-columns: 1fr; gap: 4px; margin-left: 0 !important; margin-right: 0 !important; } }
+
+  .concept-box { background: var(--navy); color: #e8ecf3; padding: clamp(28px, 4vw, 48px); }
+  .concept-box h2 { color: #fff; }
+  .concept-top { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; align-items: start; }
+  @media (max-width: 760px) { .concept-top { grid-template-columns: 1fr; gap: 16px; } }
+  .tiers { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+  .tiers li { padding: 16px 10px; text-align: center; font-weight: 600; font-size: 0.92rem; display: flex; flex-direction: column; justify-content: center; min-height: 80px; }
+  .tiers li span { font-size: 0.72rem; font-weight: 400; margin-top: 4px; }
+  .t0 { background: var(--gold-2); color: var(--navy); }
+  .t1 { background: var(--gold-3); color: var(--navy); }
+  .t2 { background: var(--blue-2); color: var(--navy); }
+  .t3 { background: var(--blue); color: #fff; }
+  .t4 { background: var(--navy-2); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+  @media (max-width: 680px) { .tiers { grid-template-columns: 1fr; } .tiers li { min-height: 0; } }
+  .tier-note { color: #c9d3e2; margin-top: 16px; }
+</style>

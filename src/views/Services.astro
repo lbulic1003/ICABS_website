@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { ui, href, type Lang } from '../i18n/ui';
+import { areas, servicesInArea } from '../data/services';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = {
+  en: {
+    kicker: 'Services',
+    title: 'Genetic testing services',
+    lead: 'One blood sample, whole genome sequencing, and a virtual panel matched to your clinical question. Tumor profiling uses tumor tissue or blood.',
+  },
+  hr: {
+    kicker: 'Usluge',
+    title: 'Usluge genetičkog testiranja',
+    lead: 'Jedan uzorak krvi, sekvenciranje cijelog genoma i virtualni panel prilagođen vašem kliničkom pitanju. Za profiliranje tumora koristi se tumorsko tkivo ili krv.',
+  },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.lead}>
+  <PageHead kicker={c.kicker} title={c.title} lead={c.lead} />
+  {areas.map((a, i) => (
+    <section class={`section area-sec ${i % 2 ? 'alt' : ''}`} id={a.id}>
+      <div class="wrap area-grid">
+        <div>
+          <p class="area-num">{a.num}</p>
+          <h2>{a[lang].title}</h2>
+          <p class="mt-1">{a[lang].blurb}</p>
+        </div>
+        <div class="cards">
+          {servicesInArea(a.id).map((s) => (
+            <a class="card-link" href={href(lang, `services/${s.slug}`)}>
+              {s[lang].tag && <p class="kicker" style="margin-bottom:.4rem">{s[lang].tag}</p>}
+              <h3>{s[lang].title}</h3>
+              <p>{s[lang].short}</p>
+              <span class="more">{t.labels.readMore} →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .area-sec.alt { background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .area-grid { display: grid; grid-template-columns: 1fr 1.8fr; gap: 56px; }
+  @media (max-width: 860px) { .area-grid { grid-template-columns: 1fr; gap: 24px; } }
+  .area-num { font-family: var(--serif); font-size: 3.4rem; color: var(--gold); line-height: 1; margin-bottom: 0.4rem; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+</style>

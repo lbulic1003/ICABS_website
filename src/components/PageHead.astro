@@ -1,0 +1,12 @@
+---
+interface Props { kicker?: string; tag?: string; title: string; lead?: string }
+const { kicker, tag, title, lead } = Astro.props;
+---
+<section class="page-head">
+  <div class="wrap">
+    {kicker && <p class="kicker">{kicker}{tag && <span class="tag">{tag}</span>}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+</section>
+<div class="wrap"><hr class="rule" /></div>

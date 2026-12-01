@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { ui, href, type Lang } from '../i18n/ui';
+import { getService } from '../data/services';
+import type { CaseStory } from '../data/cases';
+interface Props { lang: Lang; story: CaseStory }
+const { lang, story } = Astro.props;
+const c = story[lang];
+const t = ui[lang].labels;
+const src = { en: 'Source', hr: 'Izvor' }[lang];
+---
+<Base lang={lang} title={c.title} description={c.short}>
+  <PageHead kicker={c.kicker} title={c.title} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap story-grid">
+      <div class="story-body" set:html={c.body} />
+      {c.quote && (
+        <aside class="story-quote">
+          <p class="quote-text">“{c.quote.text}”</p>
+          <p class="small mt-1">{c.quote.who}</p>
+        </aside>
+      )}
+    </div>
+  </section>
+
+  {c.stats && (
+    <section class="section tight">
+      <div class="wrap stats">
+        {c.stats.map((s) => <div class="stat"><span class="v">{s.v}</span><p>{s.text}</p></div>)}
+      </div>
+    </section>
+  )}
+
+  {c.sections && c.sections.map((s) => (
+    <section class="section tight">
+      <div class="wrap">
+        {s.style === 'navy' ? (
+          <div class="concept on-navy">
+            <div><p class="kicker" style="color:var(--gold-2)">{s.label}</p>{s.title && <h3>{s.title}</h3>}</div>
+            <div set:html={s.html} />
+          </div>
+        ) : (
+          <div class={s.style === 'sand' ? 'sand' : ''}>
+            <p class="kicker">{s.label}</p>
+            {s.title && <h3 class="mb-1">{s.title}</h3>}
+            <div set:html={s.html} />
+          </div>
+        )}
+      </div>
+    </section>
+  ))}
+
+  {c.figure && (
+    <section class="section tight">
+      <div class="wrap fig-grid">
+        <div>
+          <p class="kicker">{c.figure.label}</p>
+          <h3 class="mb-1">{c.figure.title}</h3>
+          <div class="small-body" set:html={c.figure.html} />
+        </div>
+        <img src={c.figure.src} alt={c.figure.alt} loading="lazy" width="1254" height="1254" />
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <p class="small"><strong>{src}:</strong> {c.source}</p>
+      <hr class="rule mt-2" />
+      <p class="kicker mt-2">{t.related}</p>
+      <div class="cols-3">
+        {story.services.map((slug) => {
+          const s = getService(slug);
+          return (
+            <a class="card-link" href={href(lang, `services/${slug}`)}>
+              <h3>{s[lang].title}</h3>
+              <p>{s[lang].short}</p>
+              <span class="more">{t.readMore} →</span>
+            </a>
+          );
+        })}
+      </div>
+      <p class="mt-3"><a class="btn" href={href(lang, 'case-stories')}>← {t.allCases}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .story-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: start; }
+  @media (max-width: 860px) { .story-grid { grid-template-columns: 1fr; gap: 28px; } }
+  .story-body { font-size: 1.02rem; }
+  .story-quote { border-left: 2px solid var(--gold); padding-left: 24px; }
+  :global(.big-numbers) { margin: 0; padding-left: 1.8rem; display: grid; gap: 14px; }
+  :global(.big-numbers li::marker) { font-family: var(--serif); font-weight: 600; color: var(--gold); font-size: 1.3rem; }
+  .fig-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
+  .fig-grid img { width: 100%; height: auto; }
+  .small-body { font-size: 0.95rem; }
+  @media (max-width: 860px) { .fig-grid { grid-template-columns: 1fr; } }
+</style>

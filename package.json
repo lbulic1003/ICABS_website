@@ -1,0 +1,27 @@
+{
+  "name": "icabs-website",
+  "version": "1.0.0",
+  "description": "ICABS website",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lbulic1003/icabs_website.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lbulic1003/icabs_website/issues"
+  },
+  "homepage": "https://github.com/lbulic1003/icabs_website#readme",
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "astro": "^7.4.13"
+  },
+  "private": true,
+  "type": "module"
+}

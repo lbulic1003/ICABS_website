@@ -1,0 +1,39 @@
+---
+import type { Panel } from '../data/types';
+interface Props { panel: Panel; label: string; heading: string }
+const { panel, label, heading } = Astro.props;
+---
+<div class="panel-box on-navy">
+  <div>
+    <p class="label">{label}</p>
+    {panel.count2 ? (
+      <div class="pair">
+        <div><span class="big">{panel.count}</span><span class="big-label">{panel.countLabel}</span></div>
+        <div><span class="big">{panel.count2}</span><span class="big-label">{panel.count2Label}</span></div>
+      </div>
+    ) : (
+      <div><span class="big">{panel.count}</span><span class="big-label">{panel.countLabel}</span></div>
+    )}
+  </div>
+  <div>
+    {!panel.chipGroups && <p class="group-title small-caps">{panel.heading ?? heading}</p>}
+    {panel.groups && (
+      <div class="groups">
+        {panel.groups.map((g) => (
+          <div>
+            <p class="group-title">{g.name}</p>
+            <p class="genes-inline">{g.genes}</p>
+          </div>
+        ))}
+      </div>
+    )}
+    {panel.chips && <ul class="chips">{panel.chips.map((c) => <li>{c}</li>)}</ul>}
+    {panel.chipGroups && panel.chipGroups.map((g, i) => (
+      <div class={i > 0 ? 'mt-1' : ''}>
+        <p class="group-title small-caps">{g.name}</p>
+        <ul class="chips">{g.chips.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    ))}
+    {panel.note && <p class="panel-note" set:html={panel.note} />}
+  </div>
+</div>

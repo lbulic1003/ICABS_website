@@ -1,0 +1,180 @@
+---
+import '../styles/global.css';
+import { ui, href, switchPath, navItems, contact, type Lang } from '../i18n/ui';
+import { areas } from '../data/services';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+}
+const { lang, title, description } = Astro.props;
+const t = ui[lang];
+const pathname = Astro.url.pathname;
+const other: Lang = lang === 'en' ? 'hr' : 'en';
+const otherPath = pathname.startsWith('/404') ? '/hr/' : switchPath(lang, pathname);
+const fullTitle = title ? `${title} · ICABS` : t.siteTitle;
+const desc = description ?? t.tagline;
+const canonical = new URL(pathname, Astro.site).href;
+const alternate = new URL(otherPath, Astro.site).href;
+const logo = lang === 'en' ? '/img/logo-icabs-en.png' : '/img/logo-icabs-hr.png';
+const isActive = (p: string) => pathname.replace(/^\/hr/, '').startsWith(`/${p}/`);
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={other} href={alternate} />
+    <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonical : alternate} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="ICABS" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'hr_HR'} />
+    <link rel="icon" type="image/png" href="/img/favicon.png" />
+    <meta name="theme-color" content="#0f2747" />
+  </head>
+  <body>
+    <a class="skip visually-hidden" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <div class="topline">
+        <div class="wrap topline-inner">
+          <span>{t.tagline}</span>
+          <span class="topline-right">
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+            <a class="lang" href={otherPath} hreflang={other} lang={other} title={t.langName}>{t.langShort}</a>
+          </span>
+        </div>
+      </div>
+      <div class="wrap header-inner">
+        <a class="brand" href={href(lang, '/')} aria-label={`ICABS · ${t.nav.home}`}>
+          <img src={logo} alt={t.orgName} width="600" height="181" class="logo-icabs" />
+          <span class="brand-divider" aria-hidden="true"></span>
+          <img src="/img/logo-primera.png" alt="Primera Medical Center" width="400" height="221" class="logo-primera" />
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden" />
+        <label for="nav-toggle" class="nav-button"><span class="bars" aria-hidden="true"></span>{t.menu}</label>
+        <nav class="main-nav" aria-label="Main">
+          <ul>
+            {navItems.map((n) => (
+              <li><a href={href(lang, n.path)} aria-current={isActive(n.path) ? 'page' : undefined}>{t.nav[n.key]}</a></li>
+            ))}
+            <li class="nav-lang"><a href={otherPath} hreflang={other} lang={other}>{t.langName}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <hr class="rule" />
+        <div class="footer-grid">
+          <div>
+            <img src={logo} alt={t.orgName} width="600" height="181" class="footer-logo" />
+            <img src="/img/logo-primera.png" alt="Primera Medical Center" width="400" height="221" class="footer-logo primera" />
+          </div>
+          <div>
+            <p class="label">{t.footer.contact}</p>
+            <p>
+              {contact.address}<br />{contact.city}<br />
+              <a href={contact.phoneHref}>{contact.phoneDisplay}</a><br />
+              <a href={`mailto:${contact.email}`}>{contact.email}</a><br />
+              <span class="small">{t.footer.hours}</span>
+            </p>
+          </div>
+          <div>
+            <p class="label">{t.footer.areas}</p>
+            <ul class="plain">
+              {areas.map((a) => (
+                <li><a href={href(lang, `services`) + `#${a.id}`}>{a[lang].short}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p class="label">{t.footer.explore}</p>
+            <ul class="plain">
+              {navItems.map((n) => (
+                <li><a href={href(lang, n.path)}>{t.nav[n.key]}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p class="disclaimer">{t.footer.disclaimer}</p>
+        <div class="footer-bottom">
+          <span>© {year} ICABS · {t.orgName}. {t.footer.rights}</span>
+          <span><a href={href(lang, 'privacy')}>{t.footer.privacy}</a> · <a href={otherPath} hreflang={other}>{t.langName}</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip:focus { position: fixed !important; top: 8px; left: 8px; width: auto; height: auto; clip: auto; background: #fff; padding: 8px 12px; z-index: 100; }
+  .site-header { background: var(--cream); border-bottom: 1px solid var(--rule); position: relative; z-index: 10; }
+  .topline { background: var(--navy); color: #c9d3e2; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; }
+  .topline-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 36px; }
+  .topline a { color: #fff; text-decoration: none; letter-spacing: 0.06em; text-transform: none; font-size: 0.8rem; }
+  .topline a:hover { color: var(--gold-2); }
+  .topline-right { display: flex; gap: 22px; align-items: center; }
+  .topline .lang { border: 1px solid var(--gold-2); padding: 1px 8px; font-weight: 700; letter-spacing: 0.12em; }
+  @media (max-width: 760px) { .topline-inner > span:first-child { display: none; } .topline-right { width: 100%; justify-content: space-between; } }
+
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 22px; text-decoration: none; flex-shrink: 0; }
+  .logo-icabs { height: 46px; width: auto; }
+  .logo-primera { height: 46px; width: auto; }
+  .brand-divider { width: 1px; height: 44px; background: var(--rule); }
+  @media (max-width: 420px) { .logo-icabs, .logo-primera { height: 36px; } .brand { gap: 14px; } }
+
+  .main-nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; align-items: center; }
+  .main-nav a { text-decoration: none; font-size: 0.86rem; font-weight: 600; color: var(--navy); padding: 6px 0; border-bottom: 2px solid transparent; }
+  .main-nav a:hover { color: var(--gold); }
+  .main-nav a[aria-current='page'] { border-bottom-color: var(--gold); }
+  .nav-lang { display: none; }
+  .nav-button { display: none; }
+
+  @media (max-width: 1060px) {
+    .header-inner { flex-wrap: wrap; }
+    .nav-button {
+      display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--navy); border: 1px solid var(--rule); padding: 10px 14px;
+    }
+    .bars, .bars::before, .bars::after { display: block; width: 18px; height: 2px; background: var(--navy); position: relative; }
+    .bars::before, .bars::after { content: ''; position: absolute; left: 0; }
+    .bars::before { top: -6px; } .bars::after { top: 6px; }
+    .main-nav { display: none; width: 100%; }
+    .nav-toggle:checked ~ .main-nav { display: block; }
+    .nav-toggle:focus-visible + .nav-button { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .main-nav ul { flex-direction: column; align-items: stretch; gap: 0; border-top: 1px solid var(--rule); margin-top: 12px; }
+    .main-nav li { border-bottom: 1px solid var(--rule); }
+    .main-nav a { display: block; padding: 14px 0; font-size: 1rem; border-bottom: 0; }
+    .main-nav a[aria-current='page'] { color: var(--gold); }
+    .nav-lang { display: block; }
+  }
+
+  .site-footer { padding: 24px 0 40px; margin-top: 40px; font-size: 0.92rem; }
+  .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 36px; padding: 40px 0 32px; }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-logo { height: 52px; width: auto; margin-bottom: 18px; }
+  .footer-logo.primera { height: 58px; }
+  .plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .plain a, .site-footer p a { text-decoration: none; }
+  .plain a:hover { text-decoration: underline; }
+  .disclaimer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 18px; max-width: 70rem; }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.78rem; letter-spacing: 0.06em; color: var(--muted); margin-top: 18px; }
+  .footer-bottom a { color: var(--muted); }
+</style>

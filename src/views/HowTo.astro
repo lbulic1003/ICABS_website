@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { ui, href, contact, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = {
+  en: {
+    kicker: 'Step by step',
+    title: 'Your path through genetic testing',
+    lead: 'From the first conversation to what the result means for you and your family.',
+    steps: [
+      ['Genetic counseling', 'A consultation of up to 60 minutes with a physician experienced in rare, hereditary and malignant diseases, to decide whether testing is useful and which test answers your question.'],
+      ['One sample', 'A venous blood sample, or tumor tissue for tumor profiling. Further analyses can be arranged from the same sample.'],
+      ['Sequencing and analysis', 'Laboratory sequencing, bioinformatic analysis and expert clinical interpretation of every reported variant.'],
+      ['Results explained', 'A written report, discussed in a follow-up consultation whatever the result, so that you know exactly what it means for you.'],
+      ['Your family', 'Close relatives of a person with a pathogenic variant can have up to a 50% chance of carrying it. Targeted testing of relatives allows timely prevention and early detection.'],
+    ],
+    contactLabel: 'Contact',
+    contactTitle: 'Questions about testing?',
+    oneSample: 'One sample, sequenced once, can keep answering new questions for years.',
+    faqKicker: 'Frequently asked questions',
+    faqTitle: 'Good to know before testing',
+    faq: [
+      ['Do I need to prepare for the blood draw?', 'No. Most tests use a routine peripheral venous blood sample. DNA is extracted from white blood cells, and no fasting or special preparation is needed.'],
+      ['What sample is needed for tumor profiling?', 'Tumor tissue sequencing uses the tissue from your biopsy or surgery, preserved in a paraffin block (formalin-fixed, paraffin-embedded, FFPE), which you can request from the pathology department. Liquid biopsy uses a blood sample drawn into a special tube.'],
+      ['Why sequence the whole genome instead of a single gene or panel?', 'Whole genome sequencing reads both the protein-coding regions and the remaining 98% of the genome, including regulatory regions. In one test it detects single-nucleotide changes, small insertions and deletions, and copy number changes, so it can find an answer where targeted methods do not.'],
+      ['What is a virtual panel?', 'The genome is sequenced once, in full. A virtual panel is a software filter that limits interpretation to the genes linked to your clinical question, for example the 524 genes associated with hereditary cancer.'],
+      ['Can my data be analyzed again later?', 'Yes. The data are stored, so the analysis can later be expanded with other virtual panels or reinterpreted as knowledge grows, without a new blood sample.'],
+      ['How are variants classified?', 'Clinical geneticists classify each variant into five tiers: pathogenic, likely pathogenic, uncertain significance, likely benign and benign, following ACMG/AMP guidelines and databases such as ClinVar, OMIM and gnomAD.'],
+      ['What is a variant of uncertain significance (VUS)?', 'A change in DNA for which there is not yet enough evidence to tell whether it causes disease or is harmless. It is not used for clinical decisions, but it can be reassessed as new evidence emerges, and testing the parents can often help reclassify it.'],
+      ['How long is a result valid?', 'Your genotype does not change. A pharmacogenomic or nutrigenomic result is valid for life, and testing once is enough.'],
+      ['Should my relatives be tested?', 'If a pathogenic variant is found, close relatives can be tested for that single variant. First-degree relatives may have up to a 50% chance of carrying it, so they can take preventive steps in time.'],
+      ['Does a negative result rule everything out?', 'Not always. A negative carrier screening result greatly lowers, but cannot completely exclude, the chance of a genetic condition in a child. Some tumors release little DNA into the blood, so a negative liquid biopsy does not rule out a targetable change. Your physician will explain what a negative result means in your situation.'],
+    ],
+  },
+  hr: {
+    kicker: 'Korak po korak',
+    title: 'Vaš put kroz genetičko testiranje',
+    lead: 'Od prvog razgovora do onoga što rezultat znači za vas i vašu obitelj.',
+    steps: [
+      ['Genetičko savjetovanje', 'Razgovor u trajanju do 60 minuta s liječnikom iskusnim za područje rijetkih, nasljednih i malignih bolesti, kako bi se odlučilo je li testiranje korisno i koji test odgovara na vaše pitanje.'],
+      ['Jedan uzorak', 'Uzorak venske krvi ili tumorsko tkivo za profiliranje tumora. Daljnje analize mogu se dogovoriti iz istog uzorka.'],
+      ['Sekvenciranje i analiza', 'Laboratorijsko sekvenciranje, bioinformatička analiza i stručna klinička interpretacija svake varijante navedene u nalazu.'],
+      ['Objašnjeni rezultati', 'Pisani nalaz, o kojem se razgovara na kontrolnom pregledu bez obzira na rezultat, kako biste točno znali što on znači za vas.'],
+      ['Vaša obitelj', 'Bliski srodnici osobe s patogenom varijantom mogu imati do 50 % vjerojatnosti da je nose. Ciljano testiranje srodnika omogućuje pravodobnu prevenciju i rano otkrivanje.'],
+    ],
+    contactLabel: 'Kontakt',
+    contactTitle: 'Imate pitanja o testiranju?',
+    oneSample: 'Jedan uzorak, sekvenciran jednom, može godinama odgovarati na nova pitanja.',
+    faqKicker: 'Česta pitanja',
+    faqTitle: 'Dobro je znati prije testiranja',
+    faq: [
+      ['Trebam li se pripremiti za vađenje krvi?', 'Ne. Većina testova koristi uobičajeni uzorak periferne venske krvi. DNA se izdvaja iz bijelih krvnih stanica, a ne treba biti natašte niti se posebno pripremati.'],
+      ['Koji je uzorak potreban za profiliranje tumora?', 'Za sekvenciranje tumorskog tkiva koristi se tkivo iz biopsije ili operacije sačuvano u parafinskom bloku (engl. formalin-fixed paraffin-embedded, FFPE), koji možete zatražiti na odjelu patologije. Za tekuću biopsiju uzima se uzorak krvi u posebnu epruvetu.'],
+      ['Zašto sekvencirati cijeli genom, a ne samo jedan gen ili panel?', 'Sekvenciranje cijelog genoma čita regije koje kodiraju proteine i preostalih 98 % genoma, uključujući regulatorne regije. Jednim testom otkriva promjene jednog nukleotida, male insercije i delecije te promjene broja kopija, pa može pronaći odgovor ondje gdje ciljane metode ne daju rezultat.'],
+      ['Što je virtualni panel?', 'Genom se sekvencira jednom, u cijelosti. Virtualni panel računalni je filtar koji interpretaciju ograničava na gene povezane s vašim kliničkim pitanjem, primjerice na 524 gena povezana s nasljednim tumorima.'],
+      ['Mogu li se moji podaci poslije ponovno analizirati?', 'Da. Podaci se čuvaju, pa se analiza poslije može proširiti drugim virtualnim panelima ili ponovno interpretirati u skladu s novim spoznajama, bez novog uzorka krvi.'],
+      ['Kako se razvrstavaju varijante?', 'Klinički genetičari razvrstavaju svaku varijantu u pet kategorija: patogena, vjerojatno patogena, nejasnog značenja, vjerojatno benigna i benigna, prema smjernicama ACMG/AMP i bazama podataka kao što su ClinVar, OMIM i gnomAD.'],
+      ['Što je varijanta nejasnog značenja (VUS)?', 'Promjena u DNA za koju zasad nema dovoljno dokaza da bi se odredilo uzrokuje li bolest ili je bezopasna. Ne upotrebljava se za kliničke odluke, ali se s novim spoznajama može ponovno procijeniti, a testiranje roditelja često pomaže u njezinoj reklasifikaciji.'],
+      ['Koliko dugo vrijedi nalaz?', 'Vaš se genotip ne mijenja. Farmakogenomski ili nutrigenomski nalaz vrijedi cijeli život, pa je testiranje dovoljno obaviti jednom.'],
+      ['Trebaju li se testirati i moji srodnici?', 'Ako se pronađe patogena varijanta, bliski srodnici mogu se testirati samo na tu varijantu. Srodnici u prvom koljenu mogu imati do 50 % vjerojatnosti da je nose, pa na vrijeme mogu poduzeti preventivne mjere.'],
+      ['Isključuje li negativan nalaz sve?', 'Ne uvijek. Negativan nalaz probira na nositeljstvo znatno smanjuje, ali ne može u potpunosti isključiti vjerojatnost genetičke bolesti u djeteta. Neki tumori otpuštaju malo DNA u krv, pa negativna tekuća biopsija ne isključuje promjenu za koju postoji ciljana terapija. Vaš liječnik objasnit će što negativan nalaz znači u vašem slučaju.'],
+    ],
+  },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.lead}>
+  <PageHead kicker={c.kicker} title={c.title} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap path-grid">
+      <ol class="path">
+        {c.steps.map(([h, p], i) => (
+          <li><span class="n">{i + 1}</span><div><h3>{h}</h3><p>{p}</p></div></li>
+        ))}
+      </ol>
+      <aside class="contact-box on-navy">
+        <p class="kicker" style="color:var(--gold-2)">{c.contactLabel}</p>
+        <h3>{c.contactTitle}</h3>
+        <p class="org">ICABS · {t.orgName}</p>
+        <p>{contact.address}<br />{contact.city}</p>
+        <p class="label">{lang === 'en' ? 'Phone' : 'Telefon'}</p>
+        <p><a href={contact.phoneHref}>{contact.phoneDisplay}</a></p>
+        <p class="label">{lang === 'en' ? 'E-mail' : 'E-pošta'}</p>
+        <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        <p class="small-light">{t.footer.hours}</p>
+        <hr />
+        <p class="cq">{c.oneSample}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section faq-sec" id="faq">
+    <div class="wrap">
+      <p class="kicker">{c.faqKicker}</p>
+      <h2 class="mb-2">{c.faqTitle}</h2>
+      <div class="faq">
+        {c.faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .path-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: start; }
+  @media (max-width: 900px) { .path-grid { grid-template-columns: 1fr; } }
+  .path { list-style: none; padding: 0; margin: 0; }
+  .path li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 22px 0; border-top: 1px solid var(--rule); }
+  .path li:last-child { border-bottom: 1px solid var(--rule); }
+  .path .n { font-family: var(--serif); font-size: 2.2rem; color: var(--gold); line-height: 1; }
+  .path h3 { margin-bottom: 0.35rem; }
+  .contact-box { background: var(--navy); color: #e8ecf3; padding: 32px; position: sticky; top: 24px; }
+  .contact-box h3 { color: #fff; font-size: 1.9rem; margin-bottom: 0.8rem; }
+  .contact-box .org { color: #c9d3e2; font-size: 0.92rem; }
+  .contact-box .label { margin: 1rem 0 0.2rem; }
+  .contact-box a { text-decoration: none; }
+  .small-light { color: #c9d3e2; font-size: 0.85rem; margin-top: 1rem; }
+  .contact-box hr { border: 0; border-top: 1px solid rgba(201,169,98,0.5); margin: 20px 0; }
+  .cq { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--gold-2); line-height: 1.35; }
+  .faq-sec { background: var(--paper); border-top: 1px solid var(--rule); }
+  .faq { max-width: 860px; }
+  .faq details { border-top: 1px solid var(--rule); }
+  .faq details:last-child { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; font-family: var(--serif); font-size: 1.4rem; color: var(--navy); position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 4px; top: 16px; font-family: var(--sans); font-size: 1.5rem; color: var(--gold); }
+  .faq details[open] summary::after { content: '−'; }
+  .faq details p { padding: 0 40px 22px 0; }
+</style>

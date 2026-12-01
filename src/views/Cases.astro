@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { ui, href, type Lang } from '../i18n/ui';
+import { cases } from '../data/cases';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].labels;
+const c = {
+  en: { kicker: 'Case stories', title: 'Case stories', lead: 'Published, anonymized cases from clinical practice that show what a genetic answer can change, and what can be lost without one.' },
+  hr: { kicker: 'Prikazi slučajeva', title: 'Prikazi slučajeva', lead: 'Objavljeni, anonimizirani slučajevi iz kliničke prakse koji pokazuju što genetički odgovor može promijeniti i što se bez njega može izgubiti.' },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.lead}>
+  <PageHead kicker={c.kicker} title={c.title} lead={c.lead} />
+  <section class="section">
+    <div class="wrap list">
+      {cases.map((s) => (
+        <a class="case" href={href(lang, `case-stories/${s.slug}`)}>
+          <span class="n">{s.num}</span>
+          <div>
+            <p class="kicker" style="margin-bottom:.4rem">{s[lang].kicker}</p>
+            <h2>{s[lang].title}</h2>
+            <p class="mt-1">{s[lang].short}</p>
+            <span class="more">{t.readMore} →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list { display: grid; gap: 0; }
+  .case { display: grid; grid-template-columns: 80px 1fr; gap: 24px; text-decoration: none; color: inherit; padding: 32px 0; border-bottom: 1px solid var(--rule); }
+  .case:first-child { border-top: 1px solid var(--rule); }
+  .case .n { font-family: var(--serif); font-size: 3.4rem; color: var(--gold); line-height: 1; }
+  .case h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+  .case:hover h2 { color: var(--gold); }
+  .more { display: inline-block; margin-top: 0.8rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+</style>
