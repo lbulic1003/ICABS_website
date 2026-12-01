@@ -18,6 +18,9 @@ const desc = description ?? t.tagline;
 const canonical = new URL(pathname, Astro.site).href;
 const alternate = new URL(otherPath, Astro.site).href;
 const logo = lang === 'en' ? '/img/logo-icabs-en.png' : '/img/logo-icabs-hr.png';
+const primera = lang === 'en'
+  ? { src: '/img/logo-primera.png', alt: 'Primera Medical Center', h: 221 }
+  : { src: '/img/logo-primera-hr.png', alt: 'Poliklinika Primera', h: 220 };
 const isActive = (p: string) => pathname.replace(/^\/hr/, '').startsWith(`/${p}/`);
 const year = new Date().getFullYear();
 ---
@@ -58,7 +61,7 @@ const year = new Date().getFullYear();
         <a class="brand" href={href(lang, '/')} aria-label={`ICABS · ${t.nav.home}`}>
           <img src={logo} alt={t.orgName} width="600" height="181" class="logo-icabs" />
           <span class="brand-divider" aria-hidden="true"></span>
-          <img src="/img/logo-primera.png" alt="Primera Medical Center" width="400" height="221" class="logo-primera" />
+          <img src={primera.src} alt={primera.alt} width="400" height={primera.h} class="logo-primera" />
         </a>
         <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden" />
         <label for="nav-toggle" class="nav-button"><span class="bars" aria-hidden="true"></span>{t.menu}</label>
@@ -80,11 +83,12 @@ const year = new Date().getFullYear();
     <footer class="site-footer">
       <div class="wrap">
         <hr class="rule" />
+        <div class="footer-brand">
+          <img src={logo} alt={t.orgName} width="600" height="181" class="footer-logo" />
+          <span class="brand-divider" aria-hidden="true"></span>
+          <img src={primera.src} alt={primera.alt} width="400" height={primera.h} class="footer-logo primera" />
+        </div>
         <div class="footer-grid">
-          <div>
-            <img src={logo} alt={t.orgName} width="600" height="181" class="footer-logo" />
-            <img src="/img/logo-primera.png" alt="Primera Medical Center" width="400" height="221" class="footer-logo primera" />
-          </div>
           <div>
             <p class="label">{t.footer.contact}</p>
             <p>
@@ -166,11 +170,12 @@ const year = new Date().getFullYear();
   }
 
   .site-footer { padding: 24px 0 40px; margin-top: 40px; font-size: 0.92rem; }
-  .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 36px; padding: 40px 0 32px; }
+  .footer-brand { display: flex; align-items: center; gap: 24px; padding: 40px 0 8px; }
+  .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; padding: 32px 0 32px; }
   @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
-  .footer-logo { height: 52px; width: auto; margin-bottom: 18px; }
-  .footer-logo.primera { height: 58px; }
+  .footer-logo { height: 52px; width: auto; }
+  .footer-logo.primera { height: 54px; }
   .plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
   .plain a, .site-footer p a { text-decoration: none; }
   .plain a:hover { text-decoration: underline; }
