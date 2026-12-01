@@ -26,3 +26,16 @@
 /tag/*                              /                               301
 /wp-admin/*                         /                               301
 /wp-login.php                       /                               301
+
+# Old WordPress news posts -> News
+/advances-in-precision-oncology-from-molecular-profiling-to-regulatory-approved-targeted-therapies/ /news/ 301
+/dragan-primorac-a-profile-of-a-pioneer-in-the-future-of-personalized-medicine-eu-reporter/ /news/ 301
+/epstein-barr-nnuclear-antigen-was-positive/ /news/ 301
+/croatia-at-the-frontier-of-personalized-medicine/ /news/ 301
+/element-aviti-sequencer-installed-in-icabs-lab/ /news/ 301
+/new-article-on-wgs-published-in-scientific-journal-cells/ /news/ 301
+/round-table-strategy-for-the-development-of-applied-genomics-in-croatia/ /news/ 301
+/advancing-acl-injury-prevention-through-integrative-genomic-and-clinical-research/ /news/ 301
+/new-book-published-pharmacogenomics-in-clinical-practice/ /news/ 301
+/the-extremities-show-no-cyanosis-clubbing-or-edema/ /news/ 301
+/role-of-genetics-in-treating-low-grade-glioma/ /news/ 301

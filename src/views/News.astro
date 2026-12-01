@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  en: { kicker: 'News', title: 'News' },
+  hr: { kicker: 'Novosti', title: 'Novosti' },
+}[lang];
+---
+<Base lang={lang} title={c.title}>
+  <PageHead kicker={c.kicker} title={c.title} />
+  <section class="section"><div class="wrap"></div></section>
+</Base>

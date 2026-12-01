@@ -23,6 +23,7 @@ export const ui = {
       services: 'Services',
       cases: 'Case Stories',
       research: 'Research',
+      news: 'News',
       howTo: 'How to Get Tested',
       contact: 'Contact',
     },
@@ -67,6 +68,7 @@ export const ui = {
       services: 'Usluge',
       cases: 'Prikazi slučajeva',
       research: 'Istraživanja',
+      news: 'Novosti',
       howTo: 'Kako se testirati',
       contact: 'Kontakt',
     },
@@ -119,6 +121,7 @@ export const navItems = [
   { key: 'services', path: 'services' },
   { key: 'cases', path: 'case-stories' },
   { key: 'research', path: 'research' },
+  { key: 'news', path: 'news' },
   { key: 'howTo', path: 'how-to-get-tested' },
   { key: 'contact', path: 'contact' },
 ] as const;
