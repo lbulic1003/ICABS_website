@@ -26,3 +26,5 @@ npm run build   # static site in dist/
 - GitHub Actions are pinned to exact commit SHAs and npm packages to exact versions, so upstream changes cannot alter the build.
 - `pull-site.sh` never copies PHP, CGI or other script files to the server, and refuses to publish an `.htaccess` that contains code-execution directives (AddHandler, SetHandler, AddType, php_value …). If that happens, `~/logs/pull-site.log` shows a `REFUSED` line and the live site stays as it was.
 - The live pages load nothing from third-party servers (fonts and images are self-hosted).
+
+**Created and maintained by Luka Bulić.**
