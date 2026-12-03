@@ -1,0 +1,40 @@
+# Builds the site and uploads it to the ICABS hosting (cPanel) over encrypted FTP.
+# The FTP account deploy@icabs.eu is locked to the folder it publishes to
+# (currently /home/icabs/new.icabs.eu, later public_html), so no path is set here.
+# The password lives in the repository secret FTP_PASSWORD.
+
+name: Publish to ICABS hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hosting
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Upload to server
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: icabs.eu
+          port: 21
+          protocol: ftps
+          username: deploy@icabs.eu
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ./
