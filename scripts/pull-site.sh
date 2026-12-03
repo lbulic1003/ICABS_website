@@ -30,9 +30,21 @@ git fetch --quiet --depth 1 origin "$BRANCH"
 
 if [ "$FORCE" = 1 ] || [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$BRANCH")" ] || [ ! -f "$DEST/index.html" ]; then
   git reset --quiet --hard "origin/$BRANCH"
+
+  # Safety: the site is plain HTML/CSS/images. Refuse to publish an .htaccess
+  # that could make the server run code, and never copy executable files.
+  if grep -Eiq '^[[:space:]]*(AddHandler|SetHandler|AddType|ForceType|Action|php_value|php_flag|LoadModule|Options[^#]*\+ExecCGI)' "$SRC/.htaccess" 2>/dev/null; then
+    echo "$(date '+%Y-%m-%d %H:%M:%S') REFUSED: .htaccess contains code-execution directives; site not updated"
+    exit 1
+  fi
+
   mkdir -p "$DEST"
   rsync -rlt --delete \
     --exclude '.git' --exclude '.well-known' --exclude 'cgi-bin' \
+    --exclude '*.php' --exclude '*.php[0-9]' --exclude '*.phtml' --exclude '*.phar' \
+    --exclude '*.pht' --exclude '*.phps' --exclude '*.cgi' --exclude '*.pl' --exclude '*.py' \
+    --exclude '*.sh' --exclude '*.asp' --exclude '*.aspx' --exclude '*.jsp' \
+    --exclude '.user.ini' --exclude 'php.ini' \
     "$SRC"/ "$DEST"/
   echo "$(date '+%Y-%m-%d %H:%M:%S') published $(git log -1 --format=%s)"
 fi

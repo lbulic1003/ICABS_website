@@ -11,6 +11,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Every outside building block below is locked to an exact commit, and npm
+# installs the exact package versions recorded in package-lock.json (npm ci),
+# so a change published upstream cannot alter what gets built.
+
 permissions:
   contents: write
 
@@ -22,9 +26,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
@@ -33,7 +37,7 @@ jobs:
       - run: npm run build
 
       - name: Publish dist/ to the deploy branch
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: deploy
