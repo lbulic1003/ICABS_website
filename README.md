@@ -28,3 +28,7 @@ npm run build   # static site in dist/
 - The live pages load nothing from third-party servers (fonts and images are self-hosted).
 
 **Created and maintained by Luka Bulić.**
+
+## Copyright
+
+All rights reserved. This repository is not licensed for reuse; see [COPYRIGHT.md](COPYRIGHT.md).
