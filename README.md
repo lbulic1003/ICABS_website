@@ -1,6 +1,6 @@
 # icabs.eu
 
-Website of ICABS (International Center for Applied Biological Research), built with [Astro](https://astro.build) and deployed on Netlify.
+Website of ICABS (International Center for Applied Biological Research), built with [Astro](https://astro.build) and hosted on the ICABS cPanel hosting (icabs.eu); a preview copy runs on Netlify.
 
 - English pages live at the root (`/services/...`), Croatian under `/hr/`.
 - Test content (both languages) is in `src/data/services.ts`; case stories in `src/data/cases.ts`; shared UI strings and contact details in `src/i18n/ui.ts`.
@@ -16,3 +16,7 @@ npm install
 npm run dev     # local preview
 npm run build   # static site in dist/
 ```
+
+## Launch history
+
+- 3 December 2026: icabs.eu switched from WordPress to this site. The WordPress files were moved, not deleted, to `~/wordpress-old-2026-12-03` on the server; its database was left untouched. A full cPanel backup from that morning is stored in the server's home folder. new.icabs.eu (the test address) is no longer updated.

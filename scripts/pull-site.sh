@@ -6,15 +6,17 @@
 # Server copy: /home/icabs/pull-site.sh
 # Cron:        */5 * * * * /bin/bash $HOME/pull-site.sh >> $HOME/logs/pull-site.log 2>&1
 #
-# To publish to the live site instead of the test address, change DEST below
-# to "$HOME/public_html" (after moving WordPress out of that folder).
+# Publishes to the live site (public_html). The old WordPress site was moved,
+# not deleted, to ~/wordpress-old-2026-12-03 on 3 December 2026.
+# Files in public_html that are not part of the site are removed on each update,
+# except .well-known and cgi-bin.
 
 set -euo pipefail
 
 REPO="https://github.com/lbulic1003/ICABS_website.git"
 BRANCH="deploy"
 SRC="$HOME/site-deploy"
-DEST="$HOME/new.icabs.eu"
+DEST="$HOME/public_html"
 
 if [ ! -d "$SRC/.git" ]; then
   git clone --quiet --depth 1 --branch "$BRANCH" "$REPO" "$SRC"
@@ -29,7 +31,7 @@ git fetch --quiet --depth 1 origin "$BRANCH"
 if [ "$FORCE" = 1 ] || [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$BRANCH")" ] || [ ! -f "$DEST/index.html" ]; then
   git reset --quiet --hard "origin/$BRANCH"
   mkdir -p "$DEST"
-  rsync -a --delete \
+  rsync -rlt --delete \
     --exclude '.git' --exclude '.well-known' --exclude 'cgi-bin' \
     "$SRC"/ "$DEST"/
   echo "$(date '+%Y-%m-%d %H:%M:%S') published $(git log -1 --format=%s)"
