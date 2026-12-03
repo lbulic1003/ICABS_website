@@ -8,7 +8,7 @@ Website of ICABS (International Center for Applied Biological Research), built w
 
 ## Publishing
 
-- Push to `main` → GitHub Actions builds the site and uploads it to the ICABS hosting over FTPS (`.github/workflows/deploy.yml`, secret `FTP_PASSWORD`).
+- Push to `main` → GitHub Actions builds the site into the `deploy` branch (`.github/workflows/deploy.yml`). The ICABS hosting pulls that branch every 5 minutes with a cron job running `scripts/pull-site.sh` (server copy: `~/pull-site.sh`, log: `~/logs/pull-site.log`).
 - Push to `preview` → Netlify rebuilds the private preview copy at icabs.netlify.app.
 
 ```bash

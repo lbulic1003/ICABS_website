@@ -1,21 +1,25 @@
-# Builds the site and uploads it to the ICABS hosting (cPanel) over encrypted FTP.
-# The FTP account deploy@icabs.eu is locked to the folder it publishes to
-# (currently /home/icabs/new.icabs.eu, later public_html), so no path is set here.
-# The password lives in the repository secret FTP_PASSWORD.
+# Builds the site on every push to main and stores the finished pages in the
+# `deploy` branch. The ICABS hosting pulls that branch every 5 minutes
+# (cron job running ~/pull-site.sh, see scripts/pull-site.sh) and copies it
+# into the website folder. Nothing connects into the hosting, so its FTP/SSH
+# firewall does not matter, and no password is stored here.
 
-name: Publish to ICABS hosting
+name: Build site into deploy branch
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
-  group: deploy-hosting
+  group: build-deploy-branch
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,13 +32,14 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - name: Upload to server
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Publish dist/ to the deploy branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          server: icabs.eu
-          port: 21
-          protocol: ftps
-          username: deploy@icabs.eu
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./dist/
-          server-dir: ./
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy
+          publish_dir: ./dist
+          force_orphan: true
+          enable_jekyll: true
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: 'Build ${{ github.sha }}'
