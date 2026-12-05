@@ -1,0 +1,41 @@
+# Old WordPress addresses -> new pages
+/about-us/                          /our-approach/                  301
+/about-us                           /our-approach/                  301
+/services/general-information/      /services/                      301
+/service/general-information/       /services/                      301
+/service/germline-mutations-testing/ /services/genome4all/          301
+/service/somatic-mutation-testing/  /services/tumor-tissue-sequencing/ 301
+/service/screening-tests/           /services/carrier-screening/    301
+/service/genetic-counseling/        /how-to-get-tested/             301
+/service/*                          /services/                      301
+/portfolio/diagnostic-genetic-testing/ /services/rare-disease-diagnostics/ 301
+/portfolio/proactive-genetic-testing/  /services/genome4all/        301
+/portfolio/screening-genetic-testing/  /services/carrier-screening/ 301
+/portfolio/next-generation-tumor-genetic-testing/ /services/tumor-tissue-sequencing/ 301
+/portfolio/*                        /services/                      301
+/faq/                               /how-to-get-tested/#faq         301
+/faq                                /how-to-get-tested/#faq         301
+/contact-us/                        /contact/                       301
+/contact-us                         /contact/                       301
+/book-appointment/                  /how-to-get-tested/             301
+/book-appointment                   /how-to-get-tested/             301
+/our-team/                          /                               301
+/team-member/*                      /                               301
+/author/*                           /                               301
+/category/*                         /                               301
+/tag/*                              /                               301
+/wp-admin/*                         /                               301
+/wp-login.php                       /                               301
+
+# Old WordPress news posts -> News
+/advances-in-precision-oncology-from-molecular-profiling-to-regulatory-approved-targeted-therapies/ /news/ 301
+/dragan-primorac-a-profile-of-a-pioneer-in-the-future-of-personalized-medicine-eu-reporter/ /news/ 301
+/epstein-barr-nnuclear-antigen-was-positive/ /news/ 301
+/croatia-at-the-frontier-of-personalized-medicine/ /news/ 301
+/element-aviti-sequencer-installed-in-icabs-lab/ /news/ 301
+/new-article-on-wgs-published-in-scientific-journal-cells/ /news/ 301
+/round-table-strategy-for-the-development-of-applied-genomics-in-croatia/ /news/ 301
+/advancing-acl-injury-prevention-through-integrative-genomic-and-clinical-research/ /news/ 301
+/new-book-published-pharmacogenomics-in-clinical-practice/ /news/ 301
+/the-extremities-show-no-cyanosis-clubbing-or-edema/ /news/ 301
+/role-of-genetics-in-treating-low-grade-glioma/ /news/ 301
