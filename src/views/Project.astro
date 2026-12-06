@@ -15,16 +15,12 @@ const back = { en: 'All research projects', hr: 'Svi istraživački projekti' }[
 
   <section class="section">
     <div class="wrap cols-2">
-      <div>
-        {project.logo && <img class="proj-logo" src={project.logo} alt={`${project.acronym} logo`} width="124" height="107" />}
-        <div set:html={c.background} />
-      </div>
+      <div set:html={c.background} />
       <aside class="facts">
         <p class="label">{c.fundingLabel}</p>
         <dl>
           {c.funding.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
         </dl>
-        <div class="eu-wrap"><EuFunded /></div>
       </aside>
     </div>
   </section>
@@ -73,8 +69,6 @@ const back = { en: 'All research projects', hr: 'Svi istraživački projekti' }[
 </Base>
 
 <style>
-  .proj-logo { display: block; width: 124px; height: auto; margin-bottom: 20px; }
-  .eu-wrap { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule); }
   .ack { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
   .ack p { margin: 0; flex: 1 1 320px; }
   .facts { background: var(--sand); border-left: 3px solid var(--gold); padding: 24px 28px; align-self: start; }

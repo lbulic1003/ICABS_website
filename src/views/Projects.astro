@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { ui, href, type Lang } from '../i18n/ui';
 import { projects } from '../data/projects';
-import EuFunded from '../components/EuFunded.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
@@ -22,7 +21,6 @@ const t = ui[lang];
           <div>
             <h2>{p[lang].title}</h2>
             <p class="mt-1">{p[lang].short}</p>
-            <div class="mt-2"><EuFunded /></div>
             <span class="more">{t.labels.readMore} →</span>
           </div>
         </a>
