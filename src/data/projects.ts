@@ -33,9 +33,9 @@ export const projects: Project[] = [
     slug: 'aclomics',
     acronym: 'aclomics',
     en: {
-      title: 'Predicting ACL Injuries Before They Happen',
+      title: 'Biochemical and Genetic Pathways to Anterior Cruciate Ligament Injuries',
       kicker: 'Research project · Sports medicine and multi-omics',
-      lead: 'A multidisciplinary project developing a clinical-molecular algorithm that predicts an individual’s susceptibility to anterior cruciate ligament (ACL) injury, so that prevention can come before treatment.',
+      lead: 'Predicting ACL injuries before they happen: a multidisciplinary project developing a clinical-molecular algorithm that predicts an individual’s susceptibility to anterior cruciate ligament (ACL) injury, so that prevention can come before treatment.',
       short: 'Clinical, biomechanical, biomarker, glycomic and whole genome data combined into a model that predicts ACL injury risk.',
       background:
         '<p>ACL injuries are among the most frequent and challenging conditions in sports medicine, often resulting in long recovery periods and a considerable risk of reinjury. Despite their prevalence, current clinical approaches remain largely reactive, focusing on treatment rather than prevention.</p><p>A key limitation has been the insufficient understanding of the underlying biological mechanisms, particularly the interplay between genetic predisposition, biochemical processes and biomechanical factors. This project addresses that challenge with a comprehensive multi-omics research strategy.</p>',
@@ -79,9 +79,9 @@ export const projects: Project[] = [
       status: '2023–2026',
     },
     hr: {
-      title: 'Predviđanje ozljeda prednje ukrižene sveze prije nego što se dogode',
+      title: 'Biokemijski i genetički putovi ozljeda prednje ukrižene sveze',
       kicker: 'Istraživački projekt · Sportska medicina i multiomika',
-      lead: 'Multidisciplinarni projekt u kojem se razvija kliničko-molekularni algoritam za predviđanje individualne sklonosti ozljedi prednje ukrižene sveze (engl. anterior cruciate ligament, ACL), kako bi prevencija došla prije liječenja.',
+      lead: 'Predviđanje ozljeda prednje ukrižene sveze prije nego što se dogode: multidisciplinarni projekt u kojem se razvija kliničko-molekularni algoritam za predviđanje individualne sklonosti ozljedi prednje ukrižene sveze (engl. anterior cruciate ligament, ACL), kako bi prevencija došla prije liječenja.',
       short: 'Klinički, biomehanički, biokemijski, glikomski i genomski podatci objedinjeni u model koji predviđa rizik od ozljede prednje ukrižene sveze.',
       background:
         '<p>Ozljede prednje ukrižene sveze među najčešćim su i najzahtjevnijim stanjima u sportskoj medicini, a često dovode do dugog oporavka i znatnog rizika od ponovne ozljede. Unatoč njihovoj učestalosti, današnji su klinički pristupi uglavnom reaktivni i usmjereni na liječenje, a ne na prevenciju.</p><p>Ključno ograničenje dosad je bilo nedovoljno razumijevanje bioloških mehanizama u podlozi tih ozljeda, osobito međudjelovanja genetičke predispozicije, biokemijskih procesa i biomehaničkih čimbenika. Projekt se tim izazovom bavi sveobuhvatnom multiomičkom istraživačkom strategijom.</p>',
