@@ -19,11 +19,13 @@ export interface ProjectCopy {
   linksLabel: string;
   links: { label: string; url: string }[];
   status: string;
+  euLine: string;
 }
 
 export interface Project {
   slug: string;
   acronym: string;
+  logo?: string;
   en: ProjectCopy;
   hr: ProjectCopy;
 }
@@ -32,6 +34,7 @@ export const projects: Project[] = [
   {
     slug: 'aclomics',
     acronym: 'aclomics',
+    logo: '/img/project-aclomics.webp',
     en: {
       title: 'Biochemical and Genetic Pathways to Anterior Cruciate Ligament Injuries',
       kicker: 'Research project · Sports medicine and multi-omics',
@@ -77,6 +80,7 @@ export const projects: Project[] = [
         { label: 'Project conference program (PDF)', url: 'https://aclomics.wordpress.com/wp-content/uploads/2026/06/program-biochemical-and-genetic-pathways.pdf' },
       ],
       status: '2023–2026',
+      euLine: 'Funded by the European Union',
     },
     hr: {
       title: 'Biokemijski i genetički putovi ozljeda prednje ukrižene sveze',
@@ -123,6 +127,7 @@ export const projects: Project[] = [
         { label: 'Program projektne konferencije (PDF, na engleskom)', url: 'https://aclomics.wordpress.com/wp-content/uploads/2026/06/program-biochemical-and-genetic-pathways.pdf' },
       ],
       status: '2023. – 2026.',
+      euLine: 'Financira Europska unija',
     },
   },
 ];

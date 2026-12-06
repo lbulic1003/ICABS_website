@@ -1,0 +1,13 @@
+---
+interface Props { line: string }
+const { line } = Astro.props;
+---
+<div class="eu">
+  <img src="/img/eu-flag.svg" alt="" width="66" height="44" />
+  <span>{line}<br /><strong>NextGenerationEU</strong></span>
+</div>
+<style>
+  .eu { display: flex; align-items: center; gap: 12px; font-family: Arial, Helvetica, sans-serif; color: #039; font-size: 0.95rem; line-height: 1.25; }
+  .eu img { display: block; flex: none; }
+  .eu strong { font-weight: 700; }
+</style>
