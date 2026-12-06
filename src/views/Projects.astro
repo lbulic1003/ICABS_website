@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { ui, href, type Lang } from '../i18n/ui';
+import { projects } from '../data/projects';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<Base lang={lang} title={t.nav.projects}>
+  <PageHead kicker={t.nav.research} title={t.nav.projects} />
+  <section class="section">
+    <div class="wrap list">
+      {projects.map((p) => (
+        <a class="proj" href={href(lang, `research/projects/${p.slug}`)}>
+          <div class="meta">
+            <span class="acr">{p.acronym}</span>
+            <span class="yrs">{p[lang].status}</span>
+          </div>
+          <div>
+            <h2>{p[lang].title}</h2>
+            <p class="mt-1">{p[lang].short}</p>
+            <span class="more">{t.labels.readMore} →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .proj { display: grid; grid-template-columns: 180px 1fr; gap: 28px; text-decoration: none; color: inherit; padding: 32px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .proj + .proj, .proj:first-child { border-top: 0; }
+  .acr { display: block; font-family: var(--mono); font-size: 1.05rem; color: var(--navy); font-weight: 500; }
+  .yrs { display: block; font-size: 0.8rem; letter-spacing: 0.14em; color: var(--gold); font-weight: 700; margin-top: 6px; }
+  .proj h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+  .proj:hover h2 { color: var(--gold); }
+  .more { display: inline-block; margin-top: 0.8rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  @media (max-width: 680px) { .proj { grid-template-columns: 1fr; gap: 10px; } }
+</style>

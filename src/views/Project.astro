@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { ui, href, type Lang } from '../i18n/ui';
+import type { Project } from '../data/projects';
+interface Props { lang: Lang; project: Project }
+const { lang, project } = Astro.props;
+const c = project[lang];
+const t = ui[lang];
+const back = { en: 'All research projects', hr: 'Svi istraživački projekti' }[lang];
+---
+<Base lang={lang} title={c.title} description={c.short}>
+  <PageHead kicker={c.kicker} tag={project.acronym} title={c.title} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap cols-2">
+      <div set:html={c.background} />
+      <aside class="facts">
+        <p class="label">{c.fundingLabel}</p>
+        <dl>
+          {c.funding.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <p class="kicker">{c.approachLabel}</p>
+      <h2 class="mb-2">{c.approachTitle}</h2>
+      <div class="steps">
+        {c.approach.map((a, i) => (
+          <div class="step"><span class="n">{i + 1}</span><h3>{a.title}</h3><p>{a.text}</p></div>
+        ))}
+      </div>
+      <div class="sand quote mt-3"><p class="quote-text" style="font-size:1.2rem">{c.innovation}</p></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="concept on-navy">
+        <div><p class="kicker" style="color:var(--gold-2)">{c.goalLabel}</p></div>
+        <div set:html={c.goal} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">{c.partnersLabel}</p>
+      <ul class="partners">
+        {c.partners.map((p, i) => (
+          <li>
+            {i === 0 && <span class="lead-tag">{c.leadLabel}</span>}
+            <a href={p.url} target="_blank" rel="noopener">{p.name} ↗</a>
+          </li>
+        ))}
+      </ul>
+      <p class="small mt-2">{c.acknowledgement}</p>
+      <p class="kicker mt-3">{c.linksLabel}</p>
+      <ul class="links">
+        {c.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+      </ul>
+      <p class="mt-3"><a class="btn" href={href(lang, 'research/projects')}>← {back}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .facts { background: var(--sand); border-left: 3px solid var(--gold); padding: 24px 28px; align-self: start; }
+  .facts dl { margin: 0; display: grid; gap: 4px 0; }
+  .facts dt { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-top: 12px; }
+  .facts dt:first-child { margin-top: 0; }
+  .facts dd { margin: 0; color: var(--navy); }
+  .partners { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .partners li { border-top: 1px solid var(--navy); padding-top: 14px; }
+  .partners a { font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; text-decoration: none; color: var(--navy); }
+  .partners a:hover { color: var(--gold); }
+  .lead-tag { display: block; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+  .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  @media (max-width: 900px) { .partners { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .partners { grid-template-columns: 1fr; } }
+</style>

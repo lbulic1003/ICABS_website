@@ -1,15 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import type { Lang } from '../i18n/ui';
+import { ui, href, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const t = ui[lang];
 const c = {
-  en: { kicker: 'Research', title: 'Research' },
-  hr: { kicker: 'Istraživanja', title: 'Istraživanja' },
+  en: { kicker: 'Research', title: 'Research', more: 'Open' },
+  hr: { kicker: 'Istraživanja', title: 'Istraživanja', more: 'Otvori' },
 }[lang];
 ---
 <Base lang={lang} title={c.title}>
   <PageHead kicker={c.kicker} title={c.title} />
-  <section class="section"><div class="wrap"></div></section>
+  <section class="section">
+    <div class="wrap cols-2">
+      <a class="card-link" href={href(lang, 'research/projects')}>
+        <h3>{t.nav.projects}</h3>
+        <span class="more">{c.more} →</span>
+      </a>
+      <a class="card-link" href={href(lang, 'research/publications')}>
+        <h3>{t.nav.publications}</h3>
+        <span class="more">{c.more} →</span>
+      </a>
+    </div>
+  </section>
 </Base>

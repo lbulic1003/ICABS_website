@@ -24,6 +24,8 @@ export const ui = {
       cases: 'Case Stories',
       research: 'Research',
       news: 'News',
+      projects: 'Research projects',
+      publications: 'Publications',
       howTo: 'How to Get Tested',
       contact: 'Contact',
     },
@@ -69,6 +71,8 @@ export const ui = {
       cases: 'Prikazi slučajeva',
       research: 'Istraživanja',
       news: 'Novosti',
+      projects: 'Istraživački projekti',
+      publications: 'Publikacije',
       howTo: 'Kako se testirati',
       contact: 'Kontakt',
     },
@@ -116,12 +120,22 @@ export function switchPath(lang: Lang, pathname: string): string {
   return stripped === '' ? '/' : stripped;
 }
 
-export const navItems = [
+type NavKey = 'approach' | 'services' | 'cases' | 'research' | 'news' | 'howTo' | 'contact' | 'projects' | 'publications';
+export interface NavItem { key: NavKey; path: string; children?: NavItem[] }
+
+export const navItems: NavItem[] = [
   { key: 'approach', path: 'our-approach' },
   { key: 'services', path: 'services' },
   { key: 'cases', path: 'case-stories' },
-  { key: 'research', path: 'research' },
+  {
+    key: 'research',
+    path: 'research',
+    children: [
+      { key: 'projects', path: 'research/projects' },
+      { key: 'publications', path: 'research/publications' },
+    ],
+  },
   { key: 'news', path: 'news' },
   { key: 'howTo', path: 'how-to-get-tested' },
   { key: 'contact', path: 'contact' },
-] as const;
+];
