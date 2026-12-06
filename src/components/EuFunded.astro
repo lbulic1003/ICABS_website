@@ -1,19 +1,6 @@
 ---
-interface Props { line: string; lang?: 'en' | 'hr' }
-const { line, lang = 'en' } = Astro.props;
 ---
-{lang === 'en' ? (
-  <img class="eu-img" src="/img/eu-funded-en.webp" alt="Funded by the European Union – NextGenerationEU" width="1100" height="329" loading="lazy" />
-) : (
-  <div class="eu">
-    <img src="/img/eu-flag.svg" alt="" width="66" height="44" />
-    <span><strong>{line}</strong><br /><span class="ng">NextGenerationEU</span></span>
-  </div>
-)}
+<img class="eu-img" src="/img/eu-funded-en.webp" alt="Funded by the European Union – NextGenerationEU" width="1100" height="329" loading="lazy" />
 <style>
   .eu-img { display: block; width: 230px; height: auto; }
-  .eu { display: flex; align-items: center; gap: 12px; font-family: Arial, Helvetica, sans-serif; line-height: 1.2; }
-  .eu img { display: block; flex: none; }
-  .eu strong { color: #0e4c9c; font-weight: 700; font-size: 1rem; }
-  .eu .ng { color: #555; font-size: 0.95rem; }
 </style>
