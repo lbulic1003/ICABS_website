@@ -22,7 +22,7 @@ const t = ui[lang];
           <div>
             <h2>{p[lang].title}</h2>
             <p class="mt-1">{p[lang].short}</p>
-            <div class="mt-2"><EuFunded line={p[lang].euLine} /></div>
+            <div class="mt-2"><EuFunded line={p[lang].euLine} lang={lang} /></div>
             <span class="more">{t.labels.readMore} →</span>
           </div>
         </a>
