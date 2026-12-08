@@ -392,8 +392,8 @@ export const services: Service[] = [
         {
           type: 'concept',
           label: 'Ključni pojam',
-          title: 'Što je varijanta nejasnog značenja?',
-          html: '<p>Varijanta nejasnog značenja (engl. variant of uncertain significance, VUS) promjena je u DNA za koju zasad nema dovoljno dokaza da bi se odredilo uzrokuje li bolest ili je bezopasna. Ne upotrebljava se za kliničke odluke, ali se s novim spoznajama može ponovno procijeniti.</p><p class="label mt-2">Uloga testiranja roditelja</p><p>Ciljanim testiranjem roditelja na varijantu pronađenu u oboljelog djeteta utvrđuje se je li ona naslijeđena ili novonastala (de novo). Novonastala varijanta uz odgovarajuću kliničku sliku podupire patogenost, a varijanta naslijeđena od zdravog roditelja kod dominantnih bolesti s potpunom penetrantnošću upućuje na benigni značaj. Kod recesivnih bolesti testiranje pokazuje nalaze li se dvije varijante na različitim kopijama gena. Tako se VUS često može reklasificirati.</p>',
+          title: 'Što je varijanta nejasnog značaja?',
+          html: '<p>Varijanta nejasnog značaja (engl. variant of uncertain significance, VUS) promjena je u DNA za koju zasad nema dovoljno dokaza da bi se odredilo uzrokuje li bolest ili je bezopasna. Ne upotrebljava se za kliničke odluke, ali se s novim spoznajama može ponovno procijeniti.</p><p class="label mt-2">Uloga testiranja roditelja</p><p>Ciljanim testiranjem roditelja na varijantu pronađenu u oboljelog djeteta utvrđuje se je li ona naslijeđena ili novonastala (de novo). Novonastala varijanta uz odgovarajuću kliničku sliku podupire patogenost, a varijanta naslijeđena od zdravog roditelja kod dominantnih bolesti s potpunom penetrantnošću upućuje na benigni značaj. Kod recesivnih bolesti testiranje pokazuje nalaze li se dvije varijante na različitim kopijama gena. Tako se VUS često može reklasificirati.</p>',
         },
         {
           type: 'table',
@@ -938,7 +938,7 @@ export const services: Service[] = [
           type: 'concept',
           label: 'Ključni pojam',
           title: 'Uloga testiranja roditelja',
-          html: '<p>Ciljanim testiranjem roditelja na varijantu pronađenu u oboljelog djeteta utvrđuje se je li ona naslijeđena ili novonastala (de novo). Novonastala varijanta uz odgovarajuću kliničku sliku podupire patogenost, a varijanta naslijeđena od zdravog roditelja kod dominantnih bolesti s potpunom penetrantnošću upućuje na benigni značaj. Kod recesivnih bolesti testiranje pokazuje nalaze li se dvije varijante na različitim kopijama gena. Tako se varijanta nejasnog značenja (VUS) često može reklasificirati.</p>',
+          html: '<p>Ciljanim testiranjem roditelja na varijantu pronađenu u oboljelog djeteta utvrđuje se je li ona naslijeđena ili novonastala (de novo). Novonastala varijanta uz odgovarajuću kliničku sliku podupire patogenost, a varijanta naslijeđena od zdravog roditelja kod dominantnih bolesti s potpunom penetrantnošću upućuje na benigni značaj. Kod recesivnih bolesti testiranje pokazuje nalaze li se dvije varijante na različitim kopijama gena. Tako se varijanta nejasnog značaja (VUS) često može reklasificirati.</p>',
         },
       ],
     },
