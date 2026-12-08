@@ -2,11 +2,52 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { ui, type Lang } from '../i18n/ui';
+import { publications } from '../data/publications';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
+// Continuous numbering within each publication type, across years
+const groups = publications.map((type) => {
+  let n = 0;
+  return { ...type, years: type.years.map((y) => { const start = n + 1; n += y.items.length; return { ...y, start }; }) };
+});
 ---
 <Base lang={lang} title={t.nav.publications}>
   <PageHead kicker={t.nav.research} title={t.nav.publications} />
-  <section class="section"><div class="wrap"></div></section>
+  <section class="section">
+    <div class="wrap pubs">
+      {groups.map((type) => (
+        <section class="type" id={type.key}>
+          <h2>{type.label[lang]}</h2>
+          {type.years.map((y) => (
+            <div class="year">
+              <h3>{y.year}</h3>
+              <ol start={y.start}>
+                {y.items.map((p) => (
+                  <li>
+                    {p.ref}
+                    {p.doi && <> <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">https://doi.org/{p.doi}</a></>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+  </section>
 </Base>
+
+<style>
+  .pubs { max-width: 920px; }
+  .type + .type { margin-top: 64px; }
+  .type h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); padding-bottom: 14px; border-bottom: 1px solid var(--navy); }
+  .year { display: grid; grid-template-columns: 110px 1fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  .year h3 { font-family: var(--mono); font-size: 1.1rem; font-weight: 500; color: var(--gold); margin: 0; }
+  .year ol { margin: 0; padding-left: 1.6em; display: grid; gap: 16px; }
+  .year li { line-height: 1.6; color: var(--ink, inherit); padding-left: 4px; }
+  .year li::marker { color: var(--gold); font-weight: 700; }
+  .year a { color: var(--navy); overflow-wrap: anywhere; }
+  .year a:hover { color: var(--gold); }
+  @media (max-width: 680px) { .year { grid-template-columns: 1fr; gap: 10px; } }
+</style>
