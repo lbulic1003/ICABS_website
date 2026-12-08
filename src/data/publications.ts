@@ -37,7 +37,9 @@ export const publications: PubType[] = [
         { ref: 'Primorac D, editor. Medicinska genetika u kliničkoj praksi, prva knjiga [Medical genetics in clinical practice, book 1]. Medicinska naklada; 2026.' },
         { ref: 'Primorac D, editor. Medicinska genetika u kliničkoj praksi, druga knjiga [Medical genetics in clinical practice, book 2]. Medicinska naklada; 2026.' },
       ] },
-      // 2025: Topić E, Primorac D, et al., Medicinska biokemija i laboratorijska medicina u kliničkoj praksi (3rd ed.) — pending decision, not published on the site yet.
+      { year: 2025, items: [
+        { ref: 'Topić E, Primorac D, Janković S, Štefanović M, Nikolac Gabaj N, Bach Rojecky L, editors. Medicinska biokemija i laboratorijska medicina u kliničkoj praksi [Medical biochemistry and laboratory medicine in clinical practice]. 3rd ed. Medicinska naklada; 2025.' },
+      ] },
       { year: 2024, items: [
         { ref: 'Primorac D, Höppner W, Bach-Rojecky L, editors. Pharmacogenomics in clinical practice. Springer; 2024.', doi: '10.1007/978-3-031-45903-0' },
       ] },
