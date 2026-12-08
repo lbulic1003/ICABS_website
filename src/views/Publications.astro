@@ -6,11 +6,7 @@ import { publications } from '../data/publications';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
-// Continuous numbering within each publication type, across years
-const groups = publications.map((type) => {
-  let n = 0;
-  return { ...type, years: type.years.map((y) => { const start = n + 1; n += y.items.length; return { ...y, start }; }) };
-});
+const groups = publications;
 ---
 <Base lang={lang} title={t.nav.publications}>
   <PageHead kicker={t.nav.research} title={t.nav.publications} />
@@ -22,7 +18,7 @@ const groups = publications.map((type) => {
           {type.years.map((y) => (
             <div class="year">
               <h3>{y.year}</h3>
-              <ol start={y.start}>
+              <ol>
                 {y.items.map((p) => (
                   <li>
                     {p.ref}
