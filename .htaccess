@@ -1,0 +1,74 @@
+# icabs.eu — Apache configuration (generated from public/_redirects; keep the two in sync)
+
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# HTTPS only
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# www.icabs.eu -> icabs.eu
+RewriteCond %{HTTP_HOST} ^www\.icabs\.eu$ [NC]
+RewriteRule ^ https://icabs.eu%{REQUEST_URI} [R=301,L]
+
+# Old WordPress addresses -> new pages
+RewriteRule ^about-us/?$ /our-approach/ [R=301,L]
+RewriteRule ^services/general-information/?$ /services/ [R=301,L]
+RewriteRule ^service/general-information/?$ /services/ [R=301,L]
+RewriteRule ^service/germline-mutations-testing/?$ /services/genome4all/ [R=301,L]
+RewriteRule ^service/somatic-mutation-testing/?$ /services/tumor-tissue-sequencing/ [R=301,L]
+RewriteRule ^service/screening-tests/?$ /services/carrier-screening/ [R=301,L]
+RewriteRule ^service/genetic-counseling/?$ /how-to-get-tested/ [R=301,L]
+RewriteRule ^service/ /services/ [R=301,L]
+RewriteRule ^portfolio/diagnostic-genetic-testing/?$ /services/rare-disease-diagnostics/ [R=301,L]
+RewriteRule ^portfolio/proactive-genetic-testing/?$ /services/genome4all/ [R=301,L]
+RewriteRule ^portfolio/screening-genetic-testing/?$ /services/carrier-screening/ [R=301,L]
+RewriteRule ^portfolio/next-generation-tumor-genetic-testing/?$ /services/tumor-tissue-sequencing/ [R=301,L]
+RewriteRule ^portfolio/ /services/ [R=301,L]
+RewriteRule ^faq/?$ /how-to-get-tested/#faq [R=301,L,NE]
+RewriteRule ^contact-us/?$ /contact/ [R=301,L]
+RewriteRule ^book-appointment/?$ /how-to-get-tested/ [R=301,L]
+RewriteRule ^our-team/?$ / [R=301,L]
+RewriteRule ^team-member/ / [R=301,L]
+RewriteRule ^author/ / [R=301,L]
+RewriteRule ^category/ / [R=301,L]
+RewriteRule ^tag/ / [R=301,L]
+RewriteRule ^wp-admin/ / [R=301,L]
+RewriteRule ^wp-login\.php/?$ / [R=301,L]
+RewriteRule ^advances-in-precision-oncology-from-molecular-profiling-to-regulatory-approved-targeted-therapies/?$ /news/ [R=301,L]
+RewriteRule ^dragan-primorac-a-profile-of-a-pioneer-in-the-future-of-personalized-medicine-eu-reporter/?$ /news/ [R=301,L]
+RewriteRule ^epstein-barr-nnuclear-antigen-was-positive/?$ /news/ [R=301,L]
+RewriteRule ^croatia-at-the-frontier-of-personalized-medicine/?$ /news/ [R=301,L]
+RewriteRule ^element-aviti-sequencer-installed-in-icabs-lab/?$ /news/ [R=301,L]
+RewriteRule ^new-article-on-wgs-published-in-scientific-journal-cells/?$ /news/ [R=301,L]
+RewriteRule ^round-table-strategy-for-the-development-of-applied-genomics-in-croatia/?$ /news/ [R=301,L]
+RewriteRule ^advancing-acl-injury-prevention-through-integrative-genomic-and-clinical-research/?$ /news/ [R=301,L]
+RewriteRule ^new-book-published-pharmacogenomics-in-clinical-practice/?$ /news/ [R=301,L]
+RewriteRule ^the-extremities-show-no-cyanosis-clubbing-or-edema/?$ /news/ [R=301,L]
+RewriteRule ^role-of-genetics-in-treating-low-grade-glioma/?$ /news/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Frame-Options "DENY"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+# Keep the test address out of search engines
+<If "%{HTTP_HOST} == 'new.icabs.eu'">
+Header always set X-Robots-Tag "noindex, nofollow"
+</If>
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+</IfModule>
