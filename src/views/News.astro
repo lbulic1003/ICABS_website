@@ -1,15 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import type { Lang } from '../i18n/ui';
+import { ui, href, type Lang } from '../i18n/ui';
+import { news } from '../data/news';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const c = {
-  en: { kicker: 'News', title: 'News' },
-  hr: { kicker: 'Novosti', title: 'Novosti' },
-}[lang];
+const t = ui[lang];
 ---
-<Base lang={lang} title={c.title}>
-  <PageHead kicker={c.kicker} title={c.title} />
-  <section class="section"><div class="wrap"></div></section>
+<Base lang={lang} title={t.nav.news}>
+  <PageHead kicker={t.nav.news} title={t.nav.news} />
+  <section class="section">
+    <div class="wrap">
+      {news.map((n) => (
+        <a class="post" href={href(lang, `news/${n.slug}`)}>
+          <time datetime={n.date}>{n[lang].date}</time>
+          <div>
+            <h2>{n[lang].title}</h2>
+            <p class="mt-1">{n[lang].short}</p>
+            <span class="more">{t.labels.readMore} →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
 </Base>
+
+<style>
+  .post { display: grid; grid-template-columns: 180px 1fr; gap: 28px; text-decoration: none; color: inherit; padding: 32px 0; border-bottom: 1px solid var(--rule); }
+  .post:first-child { padding-top: 0; }
+  .post time { font-size: 0.85rem; letter-spacing: 0.06em; color: var(--gold); font-weight: 700; padding-top: 0.6em; }
+  .post h2 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); }
+  .post:hover h2 { color: var(--gold); }
+  .more { display: inline-block; margin-top: 0.8rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  @media (max-width: 680px) { .post { grid-template-columns: 1fr; gap: 10px; } }
+</style>
